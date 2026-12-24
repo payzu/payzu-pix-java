@@ -22,7 +22,7 @@ servers:
 - description: Produção
   url: https://api.pix.payzu.com.br/v1
 - description: Sandbox
-  url: https://pix.sandbox.payzu.dev/v1
+  url: https://api.pix.sandbox.payzu.dev/v1
 tags:
 - description: Crie e gerencie cobranças Pix (depósitos)
   name: Pix Operations

@@ -7,7 +7,7 @@ Official Java SDK for the PayZu Pix API, for code that runs on a server: charges
 `br.com.payzu:payzu-pix` on Maven Central, for Java 11 or later.
 
 ```kotlin
-implementation("br.com.payzu:payzu-pix:4.2.0")
+implementation("br.com.payzu:payzu-pix:4.0.0")
 ```
 
 The user creates the token at https://web.payzu.com.br/developers/credentials, one for each environment. Read it from `PAYZU_TOKEN`. Never write it in the code and never send it to a browser or an app.
@@ -17,7 +17,7 @@ The user creates the token at https://web.payzu.com.br/developers/credentials, o
 | Production, the default | `https://api.pix.payzu.com.br/v1` |
 | Sandbox | `https://api.pix.sandbox.payzu.dev/v1` |
 
-Always write the sandbox address by hand, as below.
+Set the address in the client, as below.
 
 ## First charge
 
