@@ -26,18 +26,20 @@ Lista os CNPJs autorizados na lista de permissão da conta.
 import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.AllowlistApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         AllowlistApi apiInstance = new AllowlistApi(defaultClient);
         OffsetDateTime from = OffsetDateTime.parse("2026-08-01T00:00:00Z"); // OffsetDateTime | 
@@ -108,18 +110,20 @@ import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.ApiResponse;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.AllowlistApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         AllowlistApi apiInstance = new AllowlistApi(defaultClient);
         OffsetDateTime from = OffsetDateTime.parse("2026-08-01T00:00:00Z"); // OffsetDateTime | 
@@ -192,18 +196,20 @@ Lista as chaves Pix autorizadas na lista de permissão da conta.
 import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.AllowlistApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         AllowlistApi apiInstance = new AllowlistApi(defaultClient);
         OffsetDateTime from = OffsetDateTime.parse("2026-08-01T00:00:00Z"); // OffsetDateTime | 
@@ -274,18 +280,20 @@ import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.ApiResponse;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.AllowlistApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         AllowlistApi apiInstance = new AllowlistApi(defaultClient);
         OffsetDateTime from = OffsetDateTime.parse("2026-08-01T00:00:00Z"); // OffsetDateTime | 

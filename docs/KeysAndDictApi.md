@@ -26,18 +26,20 @@ Consulta o DICT (Diretório de Identificadores de Contas Transacionais) para obt
 import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.KeysAndDictApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         KeysAndDictApi apiInstance = new KeysAndDictApi(defaultClient);
         String pixKey = "example@payzu.com.br"; // String | A chave Pix a consultar (CPF, CNPJ, email, telefone ou EVP).
@@ -105,18 +107,20 @@ import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.ApiResponse;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.KeysAndDictApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         KeysAndDictApi apiInstance = new KeysAndDictApi(defaultClient);
         String pixKey = "example@payzu.com.br"; // String | A chave Pix a consultar (CPF, CNPJ, email, telefone ou EVP).
@@ -186,18 +190,20 @@ Decodifica e extrai informações de um QR Code Pix (formato EMV) antes de efetu
 import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.KeysAndDictApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         KeysAndDictApi apiInstance = new KeysAndDictApi(defaultClient);
         PostPixQrcodeReadRequest postPixQrcodeReadRequest = new PostPixQrcodeReadRequest(); // PostPixQrcodeReadRequest | 
@@ -264,18 +270,20 @@ import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.ApiResponse;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.KeysAndDictApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         KeysAndDictApi apiInstance = new KeysAndDictApi(defaultClient);
         PostPixQrcodeReadRequest postPixQrcodeReadRequest = new PostPixQrcodeReadRequest(); // PostPixQrcodeReadRequest | 

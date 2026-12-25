@@ -24,18 +24,20 @@ Devolve um Pix recebido. Informe &#x60;amount&#x60; para uma devolução parcial
 import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.RefundsApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         RefundsApi apiInstance = new RefundsApi(defaultClient);
         String transactionId = "PAYZU20260814T6NX1CV9MK000000"; // String | ID da transação a devolver.
@@ -106,18 +108,20 @@ import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.ApiResponse;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.RefundsApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         RefundsApi apiInstance = new RefundsApi(defaultClient);
         String transactionId = "PAYZU20260814T6NX1CV9MK000000"; // String | ID da transação a devolver.

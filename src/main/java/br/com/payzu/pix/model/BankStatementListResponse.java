@@ -48,7 +48,7 @@ public class BankStatementListResponse {
 
   public static final String JSON_PROPERTY_BANK_STATEMENTS = "bankStatements";
   @javax.annotation.Nullable
-  private List<BankStatement> bankStatements = new ArrayList<>();
+  private List<BankStatement> bankStatements;
 
   public BankStatementListResponse() { 
   }

@@ -105,7 +105,7 @@ public class DefenseHistoryEntry {
 
   public static final String JSON_PROPERTY_FILES = "files";
   @javax.annotation.Nullable
-  private List<DefenseHistoryEntryFilesInner> files = new ArrayList<>();
+  private List<DefenseHistoryEntryFilesInner> files;
 
   public DefenseHistoryEntry() { 
   }

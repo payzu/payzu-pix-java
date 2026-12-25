@@ -32,18 +32,20 @@ Lista todas as infrações do usuário autenticado com paginação e filtros.
 import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.InfractionsApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         InfractionsApi apiInstance = new InfractionsApi(defaultClient);
         Integer page = 1; // Integer | Número da página.
@@ -152,18 +154,20 @@ import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.ApiResponse;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.InfractionsApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         InfractionsApi apiInstance = new InfractionsApi(defaultClient);
         Integer page = 1; // Integer | Número da página.
@@ -274,18 +278,20 @@ Obtém uma infração específica por ID.
 import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.InfractionsApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         InfractionsApi apiInstance = new InfractionsApi(defaultClient);
         String id = "cm3w7n2p60002q8f2h7d3z5cf"; // String | ID da infração
@@ -348,18 +354,20 @@ import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.ApiResponse;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.InfractionsApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         InfractionsApi apiInstance = new InfractionsApi(defaultClient);
         String id = "cm3w7n2p60002q8f2h7d3z5cf"; // String | ID da infração
@@ -424,18 +432,20 @@ Obtém uma defesa específica de uma infração.
 import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.InfractionsApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         InfractionsApi apiInstance = new InfractionsApi(defaultClient);
         String infractionId = "cm3w7n2p60002q8f2h7d3z5cf"; // String | ID da infração
@@ -500,18 +510,20 @@ import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.ApiResponse;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.InfractionsApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         InfractionsApi apiInstance = new InfractionsApi(defaultClient);
         String infractionId = "cm3w7n2p60002q8f2h7d3z5cf"; // String | ID da infração
@@ -578,18 +590,20 @@ Lista todas as defesas de uma infração específica.
 import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.InfractionsApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         InfractionsApi apiInstance = new InfractionsApi(defaultClient);
         String id = "cm3w7n2p60002q8f2h7d3z5cf"; // String | ID da infração
@@ -651,18 +665,20 @@ import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.ApiResponse;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.InfractionsApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         InfractionsApi apiInstance = new InfractionsApi(defaultClient);
         String id = "cm3w7n2p60002q8f2h7d3z5cf"; // String | ID da infração
@@ -726,18 +742,20 @@ Cria uma defesa para uma infração específica.
 import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.InfractionsApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         InfractionsApi apiInstance = new InfractionsApi(defaultClient);
         String id = "cm3w7n2p60002q8f2h7d3z5cf"; // String | ID da infração
@@ -807,18 +825,20 @@ import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.ApiResponse;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.InfractionsApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         InfractionsApi apiInstance = new InfractionsApi(defaultClient);
         String id = "cm3w7n2p60002q8f2h7d3z5cf"; // String | ID da infração

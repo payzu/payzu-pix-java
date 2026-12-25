@@ -44,18 +44,20 @@ Retorna uma URL assinada de curta duração para baixar o arquivo CSV.
 import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.ReportsApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         ReportsApi apiInstance = new ReportsApi(defaultClient);
         UUID id = UUID.fromString("01997c3a-8f21-7c4d-9e05-3b6a1d2f4c78"); // UUID | ID do relatório.
@@ -121,18 +123,20 @@ import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.ApiResponse;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.ReportsApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         ReportsApi apiInstance = new ReportsApi(defaultClient);
         UUID id = UUID.fromString("01997c3a-8f21-7c4d-9e05-3b6a1d2f4c78"); // UUID | ID do relatório.
@@ -200,18 +204,20 @@ Retorna um lançamento do extrato.
 import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.ReportsApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         ReportsApi apiInstance = new ReportsApi(defaultClient);
         String id = "cm3w7q8s10004q8f2k9f5b7eh"; // String | Id do lançamento do extrato.
@@ -274,18 +280,20 @@ import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.ApiResponse;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.ReportsApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         ReportsApi apiInstance = new ReportsApi(defaultClient);
         String id = "cm3w7q8s10004q8f2k9f5b7eh"; // String | Id do lançamento do extrato.
@@ -350,18 +358,20 @@ Lista os lançamentos do extrato da conta. &#x60;createdAtFrom&#x60; e &#x60;cre
 import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.ReportsApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         ReportsApi apiInstance = new ReportsApi(defaultClient);
         OffsetDateTime createdAtFrom = OffsetDateTime.parse("2026-08-01T00:00:00-03:00"); // OffsetDateTime | Data inicial (obrigatória).
@@ -446,18 +456,20 @@ import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.ApiResponse;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.ReportsApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         ReportsApi apiInstance = new ReportsApi(defaultClient);
         OffsetDateTime createdAtFrom = OffsetDateTime.parse("2026-08-01T00:00:00-03:00"); // OffsetDateTime | Data inicial (obrigatória).
@@ -544,18 +556,20 @@ Lista os depósitos via chave Pix: Pix que entraram na conta pela chave, sem pas
 import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.ReportsApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         ReportsApi apiInstance = new ReportsApi(defaultClient);
         String status = "PENDING"; // String | Status do depósito, vários separados por vírgula.  `PENDING` `APPROVED` `REJECTED` `EXPIRED` `COMPLETED`
@@ -636,18 +650,20 @@ import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.ApiResponse;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.ReportsApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         ReportsApi apiInstance = new ReportsApi(defaultClient);
         String status = "PENDING"; // String | Status do depósito, vários separados por vírgula.  `PENDING` `APPROVED` `REJECTED` `EXPIRED` `COMPLETED`
@@ -730,18 +746,20 @@ Retorna um depósito via chave Pix.
 import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.ReportsApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         ReportsApi apiInstance = new ReportsApi(defaultClient);
         String id = "cm3w7r1u50005q8f2m1g6c8fj"; // String | Id do depósito pendente.
@@ -804,18 +822,20 @@ import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.ApiResponse;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.ReportsApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         ReportsApi apiInstance = new ReportsApi(defaultClient);
         String id = "cm3w7r1u50005q8f2m1g6c8fj"; // String | Id do depósito pendente.
@@ -880,18 +900,20 @@ Retorna o status e os metadados de um job de relatório específico pelo &#x60;i
 import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.ReportsApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         ReportsApi apiInstance = new ReportsApi(defaultClient);
         UUID id = UUID.fromString("01997c3a-8f21-7c4d-9e05-3b6a1d2f4c78"); // UUID | ID do relatório.
@@ -955,18 +977,20 @@ import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.ApiResponse;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.ReportsApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         ReportsApi apiInstance = new ReportsApi(defaultClient);
         UUID id = UUID.fromString("01997c3a-8f21-7c4d-9e05-3b6a1d2f4c78"); // UUID | ID do relatório.
@@ -1032,18 +1056,20 @@ Totais agregados de depósitos, saques e comissão num período.
 import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.ReportsApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         ReportsApi apiInstance = new ReportsApi(defaultClient);
         OffsetDateTime dateFrom = OffsetDateTime.parse("2026-08-01T00:00:00-03:00"); // OffsetDateTime | Data inicial. Padrão: início do dia anterior (America/Sao_Paulo).
@@ -1112,18 +1138,20 @@ import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.ApiResponse;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.ReportsApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         ReportsApi apiInstance = new ReportsApi(defaultClient);
         OffsetDateTime dateFrom = OffsetDateTime.parse("2026-08-01T00:00:00-03:00"); // OffsetDateTime | Data inicial. Padrão: início do dia anterior (America/Sao_Paulo).
@@ -1194,18 +1222,20 @@ Recupera uma única transação com seu log de callback e as infrações vincula
 import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.ReportsApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         ReportsApi apiInstance = new ReportsApi(defaultClient);
         String id = "PAYZU20260814T6NX1CV9MK000000"; // String | ID da transação.
@@ -1268,18 +1298,20 @@ import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.ApiResponse;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.ReportsApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         ReportsApi apiInstance = new ReportsApi(defaultClient);
         String id = "PAYZU20260814T6NX1CV9MK000000"; // String | ID da transação.
@@ -1344,18 +1376,20 @@ Lista paginada das transações da conta com filtros.
 import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.ReportsApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         ReportsApi apiInstance = new ReportsApi(defaultClient);
         OffsetDateTime dateFrom = OffsetDateTime.parse("2026-08-01T00:00:00-03:00"); // OffsetDateTime | Data-hora inicial (ISO 8601).
@@ -1450,18 +1484,20 @@ import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.ApiResponse;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.ReportsApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         ReportsApi apiInstance = new ReportsApi(defaultClient);
         OffsetDateTime dateFrom = OffsetDateTime.parse("2026-08-01T00:00:00-03:00"); // OffsetDateTime | Data-hora inicial (ISO 8601).
@@ -1558,18 +1594,20 @@ Lista os jobs de relatório criados pelo usuário autenticado.
 import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.ReportsApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         ReportsApi apiInstance = new ReportsApi(defaultClient);
         Integer page = 1; // Integer | Número da página.
@@ -1648,18 +1686,20 @@ import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.ApiResponse;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.ReportsApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         ReportsApi apiInstance = new ReportsApi(defaultClient);
         Integer page = 1; // Integer | Número da página.
@@ -1740,18 +1780,20 @@ Enfileira um job assíncrono que gera um relatório CSV das transações para o 
 import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.ReportsApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         ReportsApi apiInstance = new ReportsApi(defaultClient);
         PostUserReportRequest postUserReportRequest = new PostUserReportRequest(); // PostUserReportRequest | 
@@ -1815,18 +1857,20 @@ import br.com.payzu.pix.ApiClient;
 import br.com.payzu.pix.ApiException;
 import br.com.payzu.pix.ApiResponse;
 import br.com.payzu.pix.Configuration;
-import br.com.payzu.pix.auth.*;
-import br.com.payzu.pix.models.*;
+import br.com.payzu.pix.model.*;
 import br.com.payzu.pix.api.ReportsApi;
+import java.io.File;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.time.*;
+import java.util.*;
 
 public class Example {
     public static void main(String[] args) {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.updateBaseUri("https://api.pix.payzu.com.br/v1");
-        
-        // Configure HTTP bearer authorization: BearerAuth
-        HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
-        BearerAuth.setBearerToken("BEARER TOKEN");
+        // Credential of the call. With more than one below, keep only the one you use.
+        defaultClient.setRequestInterceptor(request -> request.header("Authorization", "Bearer YOUR KEY")); // BearerAuth
 
         ReportsApi apiInstance = new ReportsApi(defaultClient);
         PostUserReportRequest postUserReportRequest = new PostUserReportRequest(); // PostUserReportRequest | 

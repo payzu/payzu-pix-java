@@ -52,7 +52,7 @@ public class GetUserTransactions200Response {
 
   public static final String JSON_PROPERTY_TRANSACTIONS = "transactions";
   @javax.annotation.Nullable
-  private List<Transaction> transactions = new ArrayList<>();
+  private List<Transaction> transactions;
 
   public GetUserTransactions200Response() { 
   }

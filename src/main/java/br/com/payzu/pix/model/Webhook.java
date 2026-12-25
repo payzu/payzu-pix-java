@@ -61,7 +61,7 @@ public class Webhook {
 
   public static final String JSON_PROPERTY_EVENTS = "events";
   @javax.annotation.Nullable
-  private List<WebhookEventType> events = new ArrayList<>();
+  private List<WebhookEventType> events;
 
   public static final String JSON_PROPERTY_HAS_SECRET = "hasSecret";
   @javax.annotation.Nullable

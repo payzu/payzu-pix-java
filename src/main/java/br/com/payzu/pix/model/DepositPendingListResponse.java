@@ -57,7 +57,7 @@ public class DepositPendingListResponse {
 
   public static final String JSON_PROPERTY_DATA = "data";
   @javax.annotation.Nullable
-  private List<DepositPending> data = new ArrayList<>();
+  private List<DepositPending> data;
 
   public DepositPendingListResponse() { 
   }

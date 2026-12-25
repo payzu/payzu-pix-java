@@ -55,7 +55,7 @@ public class ResendUserCallbacksRequest {
 
   public static final String JSON_PROPERTY_TRANSACTION_IDS = "transactionIds";
   @javax.annotation.Nullable
-  private List<String> transactionIds = new ArrayList<>();
+  private List<String> transactionIds;
 
   /**
    * Gets or Sets transactionTypes
@@ -102,7 +102,7 @@ public class ResendUserCallbacksRequest {
 
   public static final String JSON_PROPERTY_TRANSACTION_TYPES = "transactionTypes";
   @javax.annotation.Nullable
-  private List<TransactionTypesEnum> transactionTypes = new ArrayList<>();
+  private List<TransactionTypesEnum> transactionTypes;
 
   /**
    * Gets or Sets transactionStatus
@@ -153,11 +153,11 @@ public class ResendUserCallbacksRequest {
 
   public static final String JSON_PROPERTY_TRANSACTION_STATUS = "transactionStatus";
   @javax.annotation.Nullable
-  private List<TransactionStatusEnum> transactionStatus = new ArrayList<>();
+  private List<TransactionStatusEnum> transactionStatus;
 
   public static final String JSON_PROPERTY_TRANSACTION_END_TO_END_IDS = "transactionEndToEndIds";
   @javax.annotation.Nullable
-  private List<String> transactionEndToEndIds = new ArrayList<>();
+  private List<String> transactionEndToEndIds;
 
   public ResendUserCallbacksRequest() { 
   }

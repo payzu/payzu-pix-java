@@ -52,7 +52,7 @@ public class EnqueuedCallbackEnqueued {
 
   public static final String JSON_PROPERTY_ITEMS = "items";
   @javax.annotation.Nullable
-  private List<EnqueuedCallbackItem> items = new ArrayList<>();
+  private List<EnqueuedCallbackItem> items;
 
   public EnqueuedCallbackEnqueued() { 
   }

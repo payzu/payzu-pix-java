@@ -100,7 +100,7 @@ public class PostUserReportRequest {
 
   public static final String JSON_PROPERTY_STATUS = "status";
   @javax.annotation.Nullable
-  private List<StatusEnum> status = new ArrayList<>();
+  private List<StatusEnum> status;
 
   /**
    * Gets or Sets type
@@ -147,7 +147,7 @@ public class PostUserReportRequest {
 
   public static final String JSON_PROPERTY_TYPE = "type";
   @javax.annotation.Nullable
-  private List<TypeEnum> type = new ArrayList<>();
+  private List<TypeEnum> type;
 
   public PostUserReportRequest() { 
   }

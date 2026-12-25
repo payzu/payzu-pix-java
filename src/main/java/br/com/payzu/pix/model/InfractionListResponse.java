@@ -44,7 +44,7 @@ import br.com.payzu.pix.ApiClient;
 public class InfractionListResponse {
   public static final String JSON_PROPERTY_INFRACTIONS = "infractions";
   @javax.annotation.Nullable
-  private List<InfractionDetail> infractions = new ArrayList<>();
+  private List<InfractionDetail> infractions;
 
   public static final String JSON_PROPERTY_PAGINATION = "pagination";
   @javax.annotation.Nullable

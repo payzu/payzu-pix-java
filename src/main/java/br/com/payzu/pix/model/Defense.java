@@ -110,7 +110,7 @@ public class Defense {
 
   public static final String JSON_PROPERTY_FILES = "files";
   @javax.annotation.Nullable
-  private List<DefenseFilesInner> files = new ArrayList<>();
+  private List<DefenseFilesInner> files;
 
   public Defense() { 
   }

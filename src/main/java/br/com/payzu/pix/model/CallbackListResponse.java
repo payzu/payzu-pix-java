@@ -48,7 +48,7 @@ public class CallbackListResponse {
 
   public static final String JSON_PROPERTY_CALLBACKS = "callbacks";
   @javax.annotation.Nullable
-  private List<CallbackDetail> callbacks = new ArrayList<>();
+  private List<CallbackDetail> callbacks;
 
   public CallbackListResponse() { 
   }

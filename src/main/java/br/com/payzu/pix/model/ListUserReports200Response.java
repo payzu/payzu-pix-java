@@ -52,7 +52,7 @@ public class ListUserReports200Response {
 
   public static final String JSON_PROPERTY_REPORTS = "reports";
   @javax.annotation.Nullable
-  private List<ReportJob> reports = new ArrayList<>();
+  private List<ReportJob> reports;
 
   public ListUserReports200Response() { 
   }

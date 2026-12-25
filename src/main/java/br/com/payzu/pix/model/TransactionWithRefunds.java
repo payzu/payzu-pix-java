@@ -483,7 +483,7 @@ public class TransactionWithRefunds {
 
   public static final String JSON_PROPERTY_REFUNDS = "refunds";
   @javax.annotation.Nullable
-  private List<Refund> refunds = new ArrayList<>();
+  private List<Refund> refunds;
 
   public TransactionWithRefunds() { 
   }

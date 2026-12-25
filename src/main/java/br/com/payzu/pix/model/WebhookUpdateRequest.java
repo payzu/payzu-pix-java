@@ -53,7 +53,7 @@ public class WebhookUpdateRequest {
 
   public static final String JSON_PROPERTY_EVENTS = "events";
   @javax.annotation.Nullable
-  private List<WebhookEventType> events = new ArrayList<>();
+  private List<WebhookEventType> events;
 
   public WebhookUpdateRequest() { 
   }

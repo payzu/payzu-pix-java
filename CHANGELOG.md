@@ -1,5 +1,14 @@
 # Changelog
 
+## 4.4.3
+
+### Correção
+
+- A lista que você não informa deixa de ir como `[]`. Antes, `new WebhookUpdateRequest().active(true)` enviava também `"events":[]`, e o webhook ficava sem nenhum evento. Para esvaziar uma lista, informe `List.of()`.
+- Uma lista ou um mapa que a API não devolveu vem como `null`, e não mais vazio. Confira antes de percorrer.
+- A defesa de uma infração chega com acentos e símbolos. Antes, `“`, `€` e outros viravam `?`. O envio sem arquivo deixa de dar `NullPointerException`.
+- Os exemplos da pasta `docs` compilam.
+
 ## 4.4.2
 
 - Sem mudança nesta linguagem.

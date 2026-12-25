@@ -42,7 +42,7 @@ import br.com.payzu.pix.ApiClient;
 public class WebhookListResponse {
   public static final String JSON_PROPERTY_WEBHOOKS = "webhooks";
   @javax.annotation.Nullable
-  private List<Webhook> webhooks = new ArrayList<>();
+  private List<Webhook> webhooks;
 
   public WebhookListResponse() { 
   }

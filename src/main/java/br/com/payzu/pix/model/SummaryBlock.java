@@ -59,7 +59,7 @@ public class SummaryBlock {
 
   public static final String JSON_PROPERTY_GROUPED = "grouped";
   @javax.annotation.Nullable
-  private List<SummaryBlockGroupedInner> grouped = new ArrayList<>();
+  private List<SummaryBlockGroupedInner> grouped;
 
   public SummaryBlock() { 
   }

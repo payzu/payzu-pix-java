@@ -113,7 +113,7 @@ public class ReportJobDetail {
 
   public static final String JSON_PROPERTY_PARAMS = "params";
   @javax.annotation.Nullable
-  private Map<String, Object> params = new HashMap<>();
+  private Map<String, Object> params;
 
   public static final String JSON_PROPERTY_WRITTEN_ROWS = "writtenRows";
   private JsonNullable<Integer> writtenRows = JsonNullable.<Integer>undefined();

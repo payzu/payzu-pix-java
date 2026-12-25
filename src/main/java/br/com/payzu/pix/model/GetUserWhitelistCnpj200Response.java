@@ -44,7 +44,7 @@ import br.com.payzu.pix.ApiClient;
 public class GetUserWhitelistCnpj200Response {
   public static final String JSON_PROPERTY_DATA = "data";
   @javax.annotation.Nonnull
-  private List<GetUserWhitelistCnpj200ResponseDataInner> data = new ArrayList<>();
+  private List<GetUserWhitelistCnpj200ResponseDataInner> data;
 
   public static final String JSON_PROPERTY_PAGE_INFO = "pageInfo";
   @javax.annotation.Nonnull

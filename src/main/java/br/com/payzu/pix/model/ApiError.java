@@ -108,7 +108,7 @@ public class ApiError {
 
   public static final String JSON_PROPERTY_DETAILS = "details";
   @javax.annotation.Nullable
-  private List<ApiErrorDetailsInner> details = new ArrayList<>();
+  private List<ApiErrorDetailsInner> details;
 
   public static final String JSON_PROPERTY_RETRY_AFTER_SECONDS = "retryAfterSeconds";
   @javax.annotation.Nullable

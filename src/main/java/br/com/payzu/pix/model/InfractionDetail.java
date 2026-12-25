@@ -261,7 +261,7 @@ public class InfractionDetail {
 
   public static final String JSON_PROPERTY_DEFENSE_HISTORY = "defenseHistory";
   @javax.annotation.Nullable
-  private List<DefenseHistoryEntry> defenseHistory = new ArrayList<>();
+  private List<DefenseHistoryEntry> defenseHistory;
 
   public InfractionDetail() { 
   }

@@ -485,11 +485,11 @@ public class GetUserTransactionById200Response {
 
   public static final String JSON_PROPERTY_INFRACTION = "Infraction";
   @javax.annotation.Nullable
-  private List<GetUserTransactionById200ResponseAllOfInfractionInner> infraction = new ArrayList<>();
+  private List<GetUserTransactionById200ResponseAllOfInfractionInner> infraction;
 
   public static final String JSON_PROPERTY_CALLBACK_LOG = "CallbackLog";
   @javax.annotation.Nullable
-  private List<GetUserTransactionById200ResponseAllOfCallbackLogInner> callbackLog = new ArrayList<>();
+  private List<GetUserTransactionById200ResponseAllOfCallbackLogInner> callbackLog;
 
   public GetUserTransactionById200Response() { 
   }

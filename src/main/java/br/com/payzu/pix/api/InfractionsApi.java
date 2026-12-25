@@ -925,9 +925,9 @@ public class InfractionsApi {
     MultipartEntityBuilder multiPartBuilder = MultipartEntityBuilder.create();
     boolean hasFiles = false;
     if (defense != null) {
-        multiPartBuilder.addTextBody("defense", defense.toString());
+        multiPartBuilder.addTextBody("defense", defense.toString(), org.apache.http.entity.ContentType.TEXT_PLAIN.withCharset(java.nio.charset.StandardCharsets.UTF_8));
     }
-    for (int i=0; i < files.size(); i++) {
+    for (int i=0; files != null && i < files.size(); i++) {
         multiPartBuilder.addBinaryBody("files", files.get(i));
         hasFiles = true;
     }
