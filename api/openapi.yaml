@@ -115,7 +115,7 @@ paths:
                     qrCodeBase64: iVBORw0KGgoAAAANSUhEUgAAAZAAAAGQCAYAAAC...
                     qrCodeUrl: https://pix.payzu.com.br/v1/pix/qr-code/PAYZU20260811R4TZ8WD1NC000000
                     generatedName: John Doe
-                    generatedDocument: "12345678901"
+                    generatedDocument: "12345678909"
                     generatedEmail: john.doe@example.com
                     serviceFeeCharged: 0.075
                     payerName: null
@@ -153,16 +153,16 @@ paths:
                     qrCodeBase64: null
                     qrCodeUrl: null
                     generatedName: John Doe
-                    generatedDocument: "12345678901"
+                    generatedDocument: "12345678909"
                     generatedEmail: john.doe@example.com
                     serviceFeeCharged: 0.075
                     payerName: John Doe
-                    payerDocument: "12345678901"
+                    payerDocument: "12345678909"
                     payerInstitutionIspb: "12345678"
                     payerInstitutionName: Banco X
                     payerAccountNumber: null
                     receiverName: PayZu Pagamentos Ltda
-                    receiverDocument: 12.345.678/0001-00
+                    receiverDocument: 12.345.678/0001-95
                     receiverInstitutionIspb: "23066240"
                     receiverInstitutionName: PAYZU IP LTDA.
                     receiverAccountNumber: "000000"
@@ -347,7 +347,7 @@ paths:
                     qrCodeBase64: iVBORw0KGgoAAAANSUhEUgAAAZAAAAGQCAYAAAC...
                     qrCodeUrl: https://pix.payzu.com.br/v1/pix/qr-code/PAYZU20260811R4TZ8WD1NC000000
                     generatedName: John Doe
-                    generatedDocument: "12345678901"
+                    generatedDocument: "12345678909"
                     generatedEmail: john.doe@example.com
                     serviceFeeCharged: 0.075
                     payerName: null
@@ -583,7 +583,7 @@ paths:
             "callbackUrl": "https://seu-sistema.example.com/webhooks/pix",
             "generatedName": "John Doe",
             "generatedEmail": "john.doe@example.com",
-            "generatedDocument": "12345678901",
+            "generatedDocument": "12345678909",
             "expiresIn": 600,
             "clientReference": "order_12345",
             "virtualAccount": "loja-centro-01"
@@ -605,7 +605,7 @@ paths:
               callbackUrl: 'https://seu-sistema.example.com/webhooks/pix',
               generatedName: 'John Doe',
               generatedEmail: 'john.doe@example.com',
-              generatedDocument: '12345678901',
+              generatedDocument: '12345678909',
               expiresIn: 600,
               clientReference: 'order_12345',
               virtualAccount: 'loja-centro-01'
@@ -632,7 +632,7 @@ paths:
                   'callbackUrl': 'https://seu-sistema.example.com/webhooks/pix',
                   'generatedName': 'John Doe',
                   'generatedEmail': 'john.doe@example.com',
-                  'generatedDocument': '12345678901',
+                  'generatedDocument': '12345678909',
                   'expiresIn': 600,
                   'clientReference': 'order_12345',
                   'virtualAccount': 'loja-centro-01'
@@ -682,7 +682,7 @@ paths:
                 pf:
                   summary: Pessoa Física (PF)
                   value:
-                    pixKey: "12345678901"
+                    pixKey: "12345678909"
                     document: '***.456.789-**'
                     name: João da Silva
                     branch: '****'
@@ -953,7 +953,7 @@ paths:
                   value:
                     qrCodeType: DYNAMIC
                     name: LOJA EXEMPLO LTDA
-                    document: "12345678000199"
+                    document: "12345678000195"
                     amount: 10
                     originalAmount: 10
                     txid: c5886b83f0254d0dbfc3900f72d5a8d1
@@ -1544,14 +1544,14 @@ paths:
                     generatedEmail: null
                     serviceFeeCharged: 1
                     payerName: PayZu Pagamentos Ltda
-                    payerDocument: 12.345.678/0001-00
+                    payerDocument: 12.345.678/0001-95
                     payerInstitutionIspb: "23066240"
                     payerInstitutionName: PAYZU IP LTDA.
                     payerAccountNumber: "000000"
                     withdrawPixKey: teste@teste.com
                     withdrawPixType: email
                     receiverName: Maria Santos
-                    receiverDocument: "12345678901"
+                    receiverDocument: "12345678909"
                     receiverInstitutionIspb: "87654321"
                     receiverInstitutionName: Banco Y
                     receiverAccountNumber: null
@@ -1774,14 +1774,14 @@ paths:
                     generatedEmail: null
                     serviceFeeCharged: 1
                     payerName: PayZu Pagamentos Ltda
-                    payerDocument: 12.345.678/0001-00
+                    payerDocument: 12.345.678/0001-95
                     payerInstitutionIspb: "23066240"
                     payerInstitutionName: PAYZU IP LTDA.
                     payerAccountNumber: "000000"
                     withdrawPixKey: teste@teste.com
                     withdrawPixType: email
                     receiverName: Maria Santos
-                    receiverDocument: "12345678901"
+                    receiverDocument: "12345678909"
                     receiverInstitutionIspb: "87654321"
                     receiverInstitutionName: Banco Y
                     receiverAccountNumber: null
@@ -2163,7 +2163,7 @@ paths:
                     payerInstitutionIspb: null
                     payerInstitutionName: null
                     payerAccountNumber: "000000"
-                    withdrawPixKey: "88888888888"
+                    withdrawPixKey: "98765432100"
                     withdrawPixType: cpf
                     receiverName: null
                     receiverDocument: null
@@ -3127,7 +3127,7 @@ paths:
         style: form
       - description: "CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras\
           \ maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato."
-        example: "12345678901"
+        example: "12345678909"
         explode: true
         in: query
         name: document
@@ -3271,7 +3271,7 @@ paths:
                       generatedName: null
                       generatedEmail: null
                       endToEndId: null
-                      withdrawPixKey: "88888888888"
+                      withdrawPixKey: "98765432100"
                       withdrawPixType: cpf
                       paidAt: null
                       createdAt: 2025-11-06T19:08:55.848Z
@@ -3919,7 +3919,7 @@ paths:
           type: string
         style: form
       - description: CPF ou CNPJ do participante.
-        example: "12345678901"
+        example: "12345678909"
         explode: true
         in: query
         name: participantDocument
@@ -4081,9 +4081,9 @@ paths:
                         id: transaction_id
                         amount: 100.5
                         payerName: João Silva
-                        payerDocument: "12345678901"
+                        payerDocument: "12345678909"
                         receiverName: Maria Santos
-                        receiverDocument: "12345678901"
+                        receiverDocument: "12345678909"
                         endToEndId: E123456782024011510300012a4b6c8d
                       defenseHistory: []
                     pagination:
@@ -4237,9 +4237,9 @@ paths:
                       id: transaction_id
                       amount: 100.5
                       payerName: João Silva
-                      payerDocument: "12345678901"
+                      payerDocument: "12345678909"
                       receiverName: Maria Santos
-                      receiverDocument: "12345678901"
+                      receiverDocument: "12345678909"
                       endToEndId: E123456782024011510300012a4b6c8d
                     defenseHistory: []
               schema:
@@ -4910,14 +4910,14 @@ paths:
                     generatedEmail: null
                     serviceFeeCharged: 0
                     payerName: Joao Silva
-                    payerDocument: "12345678901"
+                    payerDocument: "12345678909"
                     payerInstitutionIspb: "23066240"
                     payerInstitutionName: PAYZU IP LTDA.
                     payerAccountNumber: "000000"
                     withdrawPixKey: null
                     withdrawPixType: null
                     receiverName: Maria Santos
-                    receiverDocument: "98765432109"
+                    receiverDocument: "98765432100"
                     receiverInstitutionIspb: "23066240"
                     receiverInstitutionName: PAYZU IP LTDA.
                     receiverAccountNumber: "987654"
@@ -5102,14 +5102,14 @@ paths:
                     generatedEmail: null
                     serviceFeeCharged: 0
                     payerName: Joao Silva
-                    payerDocument: "12345678901"
+                    payerDocument: "12345678909"
                     payerInstitutionIspb: "23066240"
                     payerInstitutionName: PAYZU IP LTDA.
                     payerAccountNumber: "000000"
                     withdrawPixKey: null
                     withdrawPixType: null
                     receiverName: Maria Santos
-                    receiverDocument: "98765432109"
+                    receiverDocument: "98765432100"
                     receiverInstitutionIspb: "23066240"
                     receiverInstitutionName: PAYZU IP LTDA.
                     receiverAccountNumber: "987654"
@@ -7026,10 +7026,10 @@ paths:
                     qrCodeBase64: null
                     qrCodeUrl: null
                     generatedName: Fulano de Tal
-                    generatedDocument: "12345678901"
+                    generatedDocument: "12345678909"
                     generatedEmail: null
                     payerName: Fulano de Tal
-                    payerDocument: "12345678901"
+                    payerDocument: "12345678909"
                     payerInstitutionIspb: "12345678"
                     payerInstitutionName: Banco X
                     payerAccountNumber: null
@@ -9785,7 +9785,7 @@ paths:
         style: form
       - description: "CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras\
           \ maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato."
-        example: "12345678901"
+        example: "12345678909"
         explode: true
         in: query
         name: document
@@ -9887,7 +9887,7 @@ paths:
                     - id: dp_1
                       status: PENDING
                       amount: 250.5
-                      payerDocument: "12345678901"
+                      payerDocument: "12345678909"
                       payerName: Fulano
                       payerAccountNumber: null
                       payerInstitutionIspb: "12345678"
@@ -10673,7 +10673,7 @@ paths:
               example:
                 data:
                 - id: cmf0w1t3l0001qk08cnpj0001
-                  cnpj: "12345678000199"
+                  cnpj: "12345678000195"
                   description: Empresa Distribuidora
                   active: true
                   createdAt: 2026-08-08T10:00:00.000Z
@@ -11695,7 +11695,7 @@ components:
         generatedName: John Doe
         expiresIn: 600
         amount: 10.9
-        generatedDocument: "12345678901"
+        generatedDocument: "12345678909"
         clientReference: order_12345
         callbackUrl: https://seu-sistema.example.com/webhooks/pix
         generatedEmail: john.doe@example.com
@@ -11728,7 +11728,7 @@ components:
           description: "CPF (11 dígitos) ou CNPJ (14 caracteres, numérico ou alfanumé\
             rico com letras maiúsculas) do pagador, sem pontuação e com dígitos verificadores\
             \ válidos. Obrigatório a partir do valor definido na conta (PZD602)."
-          example: "12345678901"
+          example: "12345678909"
           pattern: "^(\\d{11}|[0-9A-Z]{12}\\d{2})$"
           type: string
         expiresIn:
@@ -15867,13 +15867,13 @@ components:
         description: Empresa Distribuidora
         active: true
         id: cuid_cnpj_wh_123
-        cnpj: "12345678000199"
+        cnpj: "12345678000195"
       properties:
         id:
           example: cuid_cnpj_wh_123
           type: string
         cnpj:
-          example: "12345678000199"
+          example: "12345678000195"
           pattern: "^(\\d{11}|[0-9A-Z]{12}\\d{2})$"
           type: string
         description:
@@ -15913,12 +15913,12 @@ components:
           description: Empresa Distribuidora
           active: true
           id: cuid_cnpj_wh_123
-          cnpj: "12345678000199"
+          cnpj: "12345678000195"
         - createdAt: 2026-08-08T10:00:00Z
           description: Empresa Distribuidora
           active: true
           id: cuid_cnpj_wh_123
-          cnpj: "12345678000199"
+          cnpj: "12345678000195"
         pageInfo:
           nextCursor: cmf0w1t3l0001qk08cnpj0001
           hasNextPage: true

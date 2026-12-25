@@ -559,7 +559,7 @@ public class Example {
 
         ReportsApi apiInstance = new ReportsApi(defaultClient);
         String status = "PENDING"; // String | Status do depósito, vários separados por vírgula.  `PENDING` `APPROVED` `REJECTED` `EXPIRED` `COMPLETED`
-        String document = "12345678901"; // String | CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato.
+        String document = "12345678909"; // String | CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato.
         String name = "John Doe"; // String | Nome do pagador ou recebedor.
         String endToEndId = "E00000000202508172159kZ8dQ2mNb1x"; // String | ID end-to-end do Pix.
         BigDecimal amountMin = new BigDecimal("10.9"); // BigDecimal | Valor mínimo.
@@ -651,7 +651,7 @@ public class Example {
 
         ReportsApi apiInstance = new ReportsApi(defaultClient);
         String status = "PENDING"; // String | Status do depósito, vários separados por vírgula.  `PENDING` `APPROVED` `REJECTED` `EXPIRED` `COMPLETED`
-        String document = "12345678901"; // String | CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato.
+        String document = "12345678909"; // String | CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato.
         String name = "John Doe"; // String | Nome do pagador ou recebedor.
         String endToEndId = "E00000000202508172159kZ8dQ2mNb1x"; // String | ID end-to-end do Pix.
         BigDecimal amountMin = new BigDecimal("10.9"); // BigDecimal | Valor mínimo.
@@ -1367,7 +1367,7 @@ public class Example {
         String type = "DEPOSIT,WITHDRAW"; // String | Tipo da transação. Aceita CSV: DEPOSIT,WITHDRAW,COMMISSION,LIQUIDATION,ADJUSTMENT.
         String method = "PIX,INTERNAL_TRANSFER"; // String | Trilho da transação, vários separados por vírgula.  `PIX` `INTERNAL_TRANSFER` `BANK_SLIP` `TED`
         BigDecimal amount = new BigDecimal("15000"); // BigDecimal | Filtro por valor. Mínimo 0.01.
-        String document = "12345678901"; // String | CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato.
+        String document = "12345678909"; // String | CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato.
         String name = "Alice"; // String | Filtro por nome.
         String endToEndId = "E00000000202508172159kZ8dQ2mNb1x"; // String | ID end-to-end do Pix.
         String sortBy = "createdAt"; // String | Campo pelo qual ordenar
@@ -1473,7 +1473,7 @@ public class Example {
         String type = "DEPOSIT,WITHDRAW"; // String | Tipo da transação. Aceita CSV: DEPOSIT,WITHDRAW,COMMISSION,LIQUIDATION,ADJUSTMENT.
         String method = "PIX,INTERNAL_TRANSFER"; // String | Trilho da transação, vários separados por vírgula.  `PIX` `INTERNAL_TRANSFER` `BANK_SLIP` `TED`
         BigDecimal amount = new BigDecimal("15000"); // BigDecimal | Filtro por valor. Mínimo 0.01.
-        String document = "12345678901"; // String | CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato.
+        String document = "12345678909"; // String | CPF ou CNPJ (14 caracteres, numérico ou alfanumérico com letras maiúsculas), sem máscara, de quem pagou ou recebeu. Compara o valor exato.
         String name = "Alice"; // String | Filtro por nome.
         String endToEndId = "E00000000202508172159kZ8dQ2mNb1x"; // String | ID end-to-end do Pix.
         String sortBy = "createdAt"; // String | Campo pelo qual ordenar

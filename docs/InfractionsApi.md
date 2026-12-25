@@ -56,7 +56,7 @@ public class Example {
         BigDecimal amountMax = new BigDecimal("500"); // BigDecimal | Valor máximo.
         String analysisResult = "AGREED"; // String | AnalysisResult separados por vírgula: AGREED, DISAGREED.
         String reportedBy = "DEBITED_PARTICIPANT"; // String | Quem abriu a infração, vários separados por vírgula.  `DEBITED_PARTICIPANT` `CREDITED_PARTICIPANT`
-        String participantDocument = "12345678901"; // String | CPF ou CNPJ do participante.
+        String participantDocument = "12345678909"; // String | CPF ou CNPJ do participante.
         String participantName = "John Doe"; // String | Nome do participante.
         String sortBy = "createdAt"; // String | Campo de ordenação.
         String sortDirection = "asc"; // String | Direção da ordenação.
@@ -176,7 +176,7 @@ public class Example {
         BigDecimal amountMax = new BigDecimal("500"); // BigDecimal | Valor máximo.
         String analysisResult = "AGREED"; // String | AnalysisResult separados por vírgula: AGREED, DISAGREED.
         String reportedBy = "DEBITED_PARTICIPANT"; // String | Quem abriu a infração, vários separados por vírgula.  `DEBITED_PARTICIPANT` `CREDITED_PARTICIPANT`
-        String participantDocument = "12345678901"; // String | CPF ou CNPJ do participante.
+        String participantDocument = "12345678909"; // String | CPF ou CNPJ do participante.
         String participantName = "John Doe"; // String | Nome do participante.
         String sortBy = "createdAt"; // String | Campo de ordenação.
         String sortDirection = "asc"; // String | Direção da ordenação.
