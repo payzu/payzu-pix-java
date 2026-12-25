@@ -6,7 +6,7 @@ PayZu Pix API
 
 - Generator version: 7.22.0
 
-API REST para operações Pix na plataforma PayZu, depósitos, saques, transferências internas, infrações, relatórios e inspeção de callback. Todos os valores estão em BRL (reais), salvo indicação explícita. A autenticação usa um token Bearer emitido durante o onboarding.
+API REST para operações Pix na plataforma PayZu, depósitos, saques, transferências internas, infrações, relatórios e inspeção de callback. Todos os valores estão em BRL (reais), salvo indicação explícita. No painel Web, selecione o ambiente e abra Desenvolvedores → Credenciais. Envie o token do ambiente em `Authorization: Bearer SEU_TOKEN`.
 
 IA: leia o [AGENTS.md](AGENTS.md).
 
@@ -42,7 +42,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>br.com.payzu</groupId>
   <artifactId>payzu-pix</artifactId>
-  <version>4.3.0</version>
+  <version>4.4.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -52,7 +52,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-implementation "br.com.payzu:payzu-pix:4.3.0"
+implementation "br.com.payzu:payzu-pix:4.4.0"
 ```
 
 ### Others
@@ -65,7 +65,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/payzu-pix-4.3.0.jar`
+- `target/payzu-pix-4.4.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -296,6 +296,12 @@ Class | Method | HTTP request | Description
  - [WebhookListResponse](docs/WebhookListResponse.md)
  - [WebhookUpdateRequest](docs/WebhookUpdateRequest.md)
  - [WebhookWithSecret](docs/WebhookWithSecret.md)
+ - [WithdrawBatchFinishedEvent](docs/WithdrawBatchFinishedEvent.md)
+ - [WithdrawBatchFinishedEventSummary](docs/WithdrawBatchFinishedEventSummary.md)
+ - [WithdrawBatchFinishedEventSummaryProcessed](docs/WithdrawBatchFinishedEventSummaryProcessed.md)
+ - [WithdrawBatchFinishedEventSummaryRefused](docs/WithdrawBatchFinishedEventSummaryRefused.md)
+ - [WithdrawBatchItemRefusedEvent](docs/WithdrawBatchItemRefusedEvent.md)
+ - [WithdrawBatchItemRefusedEventRefusal](docs/WithdrawBatchItemRefusedEventRefusal.md)
 
 
 <a id="documentation-for-authorization"></a>

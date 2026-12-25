@@ -349,7 +349,7 @@ public class Example {
         String sortBy = "createdAt"; // String | Campo de ordenação.
         String sortDirection = "asc"; // String | Direção da ordenação.
         String id = "cm3w7l9v20001q8f2u6c1y4be"; // String | Filtra por ID de callback
-        String url = "https://webhook.cool/"; // String | Filtra por callback URL
+        String url = "https://seu-sistema.example.com/webhooks/pix"; // String | Filtra por callback URL
         Integer status = 200; // Integer | Status HTTP devolvido pelo seu endpoint.
         String transactionId = "PAYZU20260814T6NX1CV9MK000000"; // String | ID da transação.
         Boolean hasError = true; // Boolean | Filtra callbacks que apresentaram erro
@@ -388,7 +388,7 @@ public class Example {
 | **createdAtFrom** | **OffsetDateTime**| Data de criação inicial. | [optional] |
 | **createdAtTo** | **OffsetDateTime**| Data de criação final. | [optional] |
 | **webhookId** | **String**| Id do webhook. | [optional] |
-| **eventType** | [**WebhookEventType**](.md)| Tipo de evento do webhook. | [optional] [enum: TRANSACTION_PENDING, TRANSACTION_COMPLETED, TRANSACTION_CANCELED, TRANSACTION_WAITING_FOR_REFUND, TRANSACTION_REFUNDED, TRANSACTION_EXPIRED, TRANSACTION_ERROR, TRANSACTION_SUSPECTED_FRAUD, TRANSACTION_SUSPECTED_FRAUD_REVERSAL, INFRACTION_CHANGED] |
+| **eventType** | [**WebhookEventType**](.md)| Tipo de evento do webhook. | [optional] [enum: TRANSACTION_PENDING, TRANSACTION_COMPLETED, TRANSACTION_CANCELED, TRANSACTION_WAITING_FOR_REFUND, TRANSACTION_REFUNDED, TRANSACTION_EXPIRED, TRANSACTION_ERROR, TRANSACTION_SUSPECTED_FRAUD, TRANSACTION_SUSPECTED_FRAUD_REVERSAL, INFRACTION_CHANGED, WITHDRAW_BATCH_ITEM_REFUSED, WITHDRAW_BATCH_FINISHED] |
 
 ### Return type
 
@@ -447,7 +447,7 @@ public class Example {
         String sortBy = "createdAt"; // String | Campo de ordenação.
         String sortDirection = "asc"; // String | Direção da ordenação.
         String id = "cm3w7l9v20001q8f2u6c1y4be"; // String | Filtra por ID de callback
-        String url = "https://webhook.cool/"; // String | Filtra por callback URL
+        String url = "https://seu-sistema.example.com/webhooks/pix"; // String | Filtra por callback URL
         Integer status = 200; // Integer | Status HTTP devolvido pelo seu endpoint.
         String transactionId = "PAYZU20260814T6NX1CV9MK000000"; // String | ID da transação.
         Boolean hasError = true; // Boolean | Filtra callbacks que apresentaram erro
@@ -488,7 +488,7 @@ public class Example {
 | **createdAtFrom** | **OffsetDateTime**| Data de criação inicial. | [optional] |
 | **createdAtTo** | **OffsetDateTime**| Data de criação final. | [optional] |
 | **webhookId** | **String**| Id do webhook. | [optional] |
-| **eventType** | [**WebhookEventType**](.md)| Tipo de evento do webhook. | [optional] [enum: TRANSACTION_PENDING, TRANSACTION_COMPLETED, TRANSACTION_CANCELED, TRANSACTION_WAITING_FOR_REFUND, TRANSACTION_REFUNDED, TRANSACTION_EXPIRED, TRANSACTION_ERROR, TRANSACTION_SUSPECTED_FRAUD, TRANSACTION_SUSPECTED_FRAUD_REVERSAL, INFRACTION_CHANGED] |
+| **eventType** | [**WebhookEventType**](.md)| Tipo de evento do webhook. | [optional] [enum: TRANSACTION_PENDING, TRANSACTION_COMPLETED, TRANSACTION_CANCELED, TRANSACTION_WAITING_FOR_REFUND, TRANSACTION_REFUNDED, TRANSACTION_EXPIRED, TRANSACTION_ERROR, TRANSACTION_SUSPECTED_FRAUD, TRANSACTION_SUSPECTED_FRAUD_REVERSAL, INFRACTION_CHANGED, WITHDRAW_BATCH_ITEM_REFUSED, WITHDRAW_BATCH_FINISHED] |
 
 ### Return type
 

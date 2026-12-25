@@ -4,7 +4,7 @@ info:
     name: Suporte PayZu
     url: https://suporte.payzu.com.br
   description: |-
-    API REST para operações Pix na plataforma PayZu, depósitos, saques, transferências internas, infrações, relatórios e inspeção de callback. Todos os valores estão em BRL (reais), salvo indicação explícita. A autenticação usa um token Bearer emitido durante o onboarding.
+    API REST para operações Pix na plataforma PayZu, depósitos, saques, transferências internas, infrações, relatórios e inspeção de callback. Todos os valores estão em BRL (reais), salvo indicação explícita. No painel Web, selecione o ambiente e abra Desenvolvedores → Credenciais. Envie o token do ambiente em `Authorization: Bearer SEU_TOKEN`.
 
     ## SDKs oficiais
 
@@ -281,19 +281,21 @@ paths:
         lang: bash
         label: cURL
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           curl --request GET \
-            --url 'https://api.pix.payzu.com.br/v1/pix?id=PAYZU20260811R4TZ8WD1NC000000' \
-            --header "Authorization: Bearer $PAYZU_TOKEN"
+            --url 'https://api.pix.sandbox.payzu.dev/v1/pix?id=sb_00000000000000000000000000000001' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN"
       - id: js
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/pix?id=PAYZU20260811R4TZ8WD1NC000000';
+          // Substitua os identificadores de exemplo pelos da sua conta de teste.
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/pix?id=sb_00000000000000000000000000000001';
 
           const response = await fetch(url, {
             method: 'GET',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
             },
           });
 
@@ -303,13 +305,14 @@ paths:
         lang: python
         label: Python
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           import os
           import requests
 
           response = requests.get(
-              'https://api.pix.payzu.com.br/v1/pix?id=PAYZU20260811R4TZ8WD1NC000000',
+              'https://api.pix.sandbox.payzu.dev/v1/pix?id=sb_00000000000000000000000000000001',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
               },
           )
 
@@ -572,12 +575,12 @@ paths:
         label: cURL
         source: |-
           curl --request POST \
-            --url 'https://api.pix.payzu.com.br/v1/pix' \
-            --header "Authorization: Bearer $PAYZU_TOKEN" \
+            --url 'https://api.pix.sandbox.payzu.dev/v1/pix' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN" \
             --header 'Content-Type: application/json' \
             --data '{
             "amount": 10.9,
-            "callbackUrl": "https://webhook.cool/",
+            "callbackUrl": "https://seu-sistema.example.com/webhooks/pix",
             "generatedName": "John Doe",
             "generatedEmail": "john.doe@example.com",
             "generatedDocument": "12345678901",
@@ -589,48 +592,54 @@ paths:
         lang: js
         label: Node.js
         source: |-
-          import { PayZu } from 'payzu-pix';
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/pix';
 
-          const payzu = new PayZu({ token: process.env.PAYZU_TOKEN });
-
-          const charge = await payzu.pix.create({
-            amount: 10.9,
-            callbackUrl: 'https://webhook.cool/',
-            generatedName: 'John Doe',
-            generatedEmail: 'john.doe@example.com',
-            generatedDocument: '12345678901',
-            expiresIn: 600,
-            clientReference: 'order_12345',
-            virtualAccount: 'loja-centro-01'
+          const response = await fetch(url, {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              amount: 10.9,
+              callbackUrl: 'https://seu-sistema.example.com/webhooks/pix',
+              generatedName: 'John Doe',
+              generatedEmail: 'john.doe@example.com',
+              generatedDocument: '12345678901',
+              expiresIn: 600,
+              clientReference: 'order_12345',
+              virtualAccount: 'loja-centro-01'
+            }),
           });
 
-          console.log(charge.id, charge.status, charge.qrCodeText);
+          const data = await response.json();
+          console.log(data);
       - id: python
         lang: python
         label: Python
         source: |-
           import os
-          import payzu_pix
+          import requests
 
-          config = payzu_pix.Configuration(
-              host='https://api.pix.payzu.com.br/v1',
-              access_token=os.environ['PAYZU_TOKEN'],
+          response = requests.post(
+              'https://api.pix.sandbox.payzu.dev/v1/pix',
+              headers={
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
+                  'Content-Type': 'application/json',
+              },
+              json={
+                  'amount': 10.9,
+                  'callbackUrl': 'https://seu-sistema.example.com/webhooks/pix',
+                  'generatedName': 'John Doe',
+                  'generatedEmail': 'john.doe@example.com',
+                  'generatedDocument': '12345678901',
+                  'expiresIn': 600,
+                  'clientReference': 'order_12345',
+                  'virtualAccount': 'loja-centro-01'
+              },
           )
 
-          with payzu_pix.ApiClient(config) as client:
-              api = payzu_pix.PixOperationsApi(client)
-              request = payzu_pix.PostPixRequest(
-                  amount=10.9,
-                  callback_url='https://webhook.cool/',
-                  generated_name='John Doe',
-                  generated_email='john.doe@example.com',
-                  generated_document='12345678901',
-                  expires_in=600,
-                  client_reference='order_12345',
-                  virtual_account='loja-centro-01',
-              )
-              charge = api.post_pix(request)
-              print(charge.id, charge.status, charge.qr_code_text)
+          print(response.json())
       x-content-type: application/json
       x-accepts:
       - application/json
@@ -882,19 +891,21 @@ paths:
         lang: bash
         label: cURL
         source: |-
+          # Troque a chave de exemplo pelo pixKey que GET /user/pix-keys devolve na sua conta de teste.
           curl --request GET \
-            --url 'https://api.pix.payzu.com.br/v1/pix/key?pixKey=example%40payzu.com.br' \
-            --header "Authorization: Bearer $PAYZU_TOKEN"
+            --url 'https://api.pix.sandbox.payzu.dev/v1/pix/key?pixKey=example%40payzu.com.br' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN"
       - id: js
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/pix/key?pixKey=example%40payzu.com.br';
+          // Troque a chave de exemplo pelo pixKey que GET /user/pix-keys devolve na sua conta de teste.
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/pix/key?pixKey=example%40payzu.com.br';
 
           const response = await fetch(url, {
             method: 'GET',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
             },
           });
 
@@ -904,13 +915,14 @@ paths:
         lang: python
         label: Python
         source: |-
+          # Troque a chave de exemplo pelo pixKey que GET /user/pix-keys devolve na sua conta de teste.
           import os
           import requests
 
           response = requests.get(
-              'https://api.pix.payzu.com.br/v1/pix/key?pixKey=example%40payzu.com.br',
+              'https://api.pix.sandbox.payzu.dev/v1/pix/key?pixKey=example%40payzu.com.br',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
               },
           )
 
@@ -1144,27 +1156,31 @@ paths:
         lang: bash
         label: cURL
         source: |-
+          # Use em PAYZU_TEST_QR_CODE_TEXT o qrCodeText de uma cobrança criada em POST /pix nesta conta.
           curl --request POST \
-            --url 'https://api.pix.payzu.com.br/v1/pix/qrcode/read' \
-            --header "Authorization: Bearer $PAYZU_TOKEN" \
+            --url 'https://api.pix.sandbox.payzu.dev/v1/pix/qrcode/read' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN" \
             --header 'Content-Type: application/json' \
-            --data '{
-            "emv": "00020101021226780014br.gov.bcb.pix2556api.payzu/pix/qr/v2/013318d6-2d7d-479e-8bb3-b5c7b9da688c5204000053039865802BR5905PAYZU6008SAOPAULO6217051320260118278956304FEFF"
-          }'
+            --data @- <<EOF
+          {
+            "emv": "$PAYZU_TEST_QR_CODE_TEXT"
+          }
+          EOF
       - id: js
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/pix/qrcode/read';
+          // Use em PAYZU_TEST_QR_CODE_TEXT o qrCodeText de uma cobrança criada em POST /pix nesta conta.
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/pix/qrcode/read';
 
           const response = await fetch(url, {
             method: 'POST',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
               'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-              emv: '00020101021226780014br.gov.bcb.pix2556api.payzu/pix/qr/v2/013318d6-2d7d-479e-8bb3-b5c7b9da688c5204000053039865802BR5905PAYZU6008SAOPAULO6217051320260118278956304FEFF'
+              emv: process.env.PAYZU_TEST_QR_CODE_TEXT,
             }),
           });
 
@@ -1174,17 +1190,18 @@ paths:
         lang: python
         label: Python
         source: |-
+          # Use em PAYZU_TEST_QR_CODE_TEXT o qrCodeText de uma cobrança criada em POST /pix nesta conta.
           import os
           import requests
 
           response = requests.post(
-              'https://api.pix.payzu.com.br/v1/pix/qrcode/read',
+              'https://api.pix.sandbox.payzu.dev/v1/pix/qrcode/read',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
                   'Content-Type': 'application/json',
               },
               json={
-                  'emv': '00020101021226780014br.gov.bcb.pix2556api.payzu/pix/qr/v2/013318d6-2d7d-479e-8bb3-b5c7b9da688c5204000053039865802BR5905PAYZU6008SAOPAULO6217051320260118278956304FEFF'
+                  'emv': os.environ['PAYZU_TEST_QR_CODE_TEXT'],
               },
           )
 
@@ -1367,9 +1384,10 @@ paths:
         lang: bash
         label: cURL
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           http_code=$(curl --request GET \
-              --url 'https://api.pix.payzu.com.br/v1/proof/PAYZU20260814T6NX1CV9MK000000' \
-              --header "Authorization: Bearer $PAYZU_TOKEN" \
+              --url 'https://api.pix.sandbox.payzu.dev/v1/proof/sb_00000000000000000000000000000002' \
+              --header "Authorization: Bearer $PAYZU_TEST_TOKEN" \
               --output resposta \
               --write-out '%{http_code}')
 
@@ -1382,14 +1400,15 @@ paths:
         lang: js
         label: Node.js
         source: |-
+          // Substitua os identificadores de exemplo pelos da sua conta de teste.
           import { writeFile } from 'node:fs/promises';
 
-          const url = 'https://api.pix.payzu.com.br/v1/proof/PAYZU20260814T6NX1CV9MK000000';
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/proof/sb_00000000000000000000000000000002';
 
           const response = await fetch(url, {
             method: 'GET',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
             },
           });
 
@@ -1402,13 +1421,14 @@ paths:
         lang: python
         label: Python
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           import os
           import requests
 
           response = requests.get(
-              'https://api.pix.payzu.com.br/v1/proof/PAYZU20260814T6NX1CV9MK000000',
+              'https://api.pix.sandbox.payzu.dev/v1/proof/sb_00000000000000000000000000000002',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
               },
           )
 
@@ -1648,19 +1668,21 @@ paths:
         lang: bash
         label: cURL
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           curl --request GET \
-            --url 'https://api.pix.payzu.com.br/v1/withdraw?id=PAYZU20260817B3PL8SG5WQ000000' \
-            --header "Authorization: Bearer $PAYZU_TOKEN"
+            --url 'https://api.pix.sandbox.payzu.dev/v1/withdraw?id=sb_00000000000000000000000000000003' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN"
       - id: js
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/withdraw?id=PAYZU20260817B3PL8SG5WQ000000';
+          // Substitua os identificadores de exemplo pelos da sua conta de teste.
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/withdraw?id=sb_00000000000000000000000000000003';
 
           const response = await fetch(url, {
             method: 'GET',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
             },
           });
 
@@ -1670,13 +1692,14 @@ paths:
         lang: python
         label: Python
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           import os
           import requests
 
           response = requests.get(
-              'https://api.pix.payzu.com.br/v1/withdraw?id=PAYZU20260817B3PL8SG5WQ000000',
+              'https://api.pix.sandbox.payzu.dev/v1/withdraw?id=sb_00000000000000000000000000000003',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
               },
           )
 
@@ -2038,14 +2061,14 @@ paths:
         label: cURL
         source: |-
           curl --request POST \
-            --url 'https://api.pix.payzu.com.br/v1/withdraw' \
-            --header "Authorization: Bearer $PAYZU_TOKEN" \
+            --url 'https://api.pix.sandbox.payzu.dev/v1/withdraw' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN" \
             --header 'Content-Type: application/json' \
             --data '{
             "amount": 2,
             "pixKey": "teste@teste.com",
             "pixType": "email",
-            "callbackUrl": "https://webhook.cool/",
+            "callbackUrl": "https://seu-sistema.example.com/webhooks/pix",
             "clientReference": "withdraw_98765",
             "description": "Weekly payout",
             "virtualAccount": "loja-centro-01"
@@ -2054,19 +2077,19 @@ paths:
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/withdraw';
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/withdraw';
 
           const response = await fetch(url, {
             method: 'POST',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
               'Content-Type': 'application/json',
             },
             body: JSON.stringify({
               amount: 2,
               pixKey: 'teste@teste.com',
               pixType: 'email',
-              callbackUrl: 'https://webhook.cool/',
+              callbackUrl: 'https://seu-sistema.example.com/webhooks/pix',
               clientReference: 'withdraw_98765',
               description: 'Weekly payout',
               virtualAccount: 'loja-centro-01'
@@ -2083,16 +2106,16 @@ paths:
           import requests
 
           response = requests.post(
-              'https://api.pix.payzu.com.br/v1/withdraw',
+              'https://api.pix.sandbox.payzu.dev/v1/withdraw',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
                   'Content-Type': 'application/json',
               },
               json={
                   'amount': 2,
                   'pixKey': 'teste@teste.com',
                   'pixType': 'email',
-                  'callbackUrl': 'https://webhook.cool/',
+                  'callbackUrl': 'https://seu-sistema.example.com/webhooks/pix',
                   'clientReference': 'withdraw_98765',
                   'description': 'Weekly payout',
                   'virtualAccount': 'loja-centro-01'
@@ -2475,37 +2498,33 @@ paths:
         lang: bash
         label: cURL
         source: |-
+          # Use em PAYZU_TEST_QR_CODE_TEXT o qrCodeText de uma cobrança criada em POST /pix nesta conta.
           curl --request POST \
-            --url 'https://api.pix.payzu.com.br/v1/withdraw/qrcode' \
-            --header "Authorization: Bearer $PAYZU_TOKEN" \
+            --url 'https://api.pix.sandbox.payzu.dev/v1/withdraw/qrcode' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN" \
             --header 'Content-Type: application/json' \
-            --data '{
-            "qrCode": "00020101021226780014br.gov.bcb.pix2556api.payzu/pix/qr/v2/013318d6-2d7d-479e-8bb3-b5c7b9da688c5204000053039865802BR5905PAYZU6008SAOPAULO6217051320260118278956304FEFF",
-            "amount": 20,
-            "callbackUrl": "https://webhook.cool/",
-            "description": "Pagamento via QR Code",
-            "clientReference": "order-123",
-            "virtualAccount": "loja-centro-01"
-          }'
+            --data @- <<EOF
+          {
+            "qrCode": "$PAYZU_TEST_QR_CODE_TEXT",
+            "clientReference": "order-123"
+          }
+          EOF
       - id: js
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/withdraw/qrcode';
+          // Use em PAYZU_TEST_QR_CODE_TEXT o qrCodeText de uma cobrança criada em POST /pix nesta conta.
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/withdraw/qrcode';
 
           const response = await fetch(url, {
             method: 'POST',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
               'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-              qrCode: '00020101021226780014br.gov.bcb.pix2556api.payzu/pix/qr/v2/013318d6-2d7d-479e-8bb3-b5c7b9da688c5204000053039865802BR5905PAYZU6008SAOPAULO6217051320260118278956304FEFF',
-              amount: 20,
-              callbackUrl: 'https://webhook.cool/',
-              description: 'Pagamento via QR Code',
+              qrCode: process.env.PAYZU_TEST_QR_CODE_TEXT,
               clientReference: 'order-123',
-              virtualAccount: 'loja-centro-01'
             }),
           });
 
@@ -2515,22 +2534,19 @@ paths:
         lang: python
         label: Python
         source: |-
+          # Use em PAYZU_TEST_QR_CODE_TEXT o qrCodeText de uma cobrança criada em POST /pix nesta conta.
           import os
           import requests
 
           response = requests.post(
-              'https://api.pix.payzu.com.br/v1/withdraw/qrcode',
+              'https://api.pix.sandbox.payzu.dev/v1/withdraw/qrcode',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
                   'Content-Type': 'application/json',
               },
               json={
-                  'qrCode': '00020101021226780014br.gov.bcb.pix2556api.payzu/pix/qr/v2/013318d6-2d7d-479e-8bb3-b5c7b9da688c5204000053039865802BR5905PAYZU6008SAOPAULO6217051320260118278956304FEFF',
-                  'amount': 20,
-                  'callbackUrl': 'https://webhook.cool/',
-                  'description': 'Pagamento via QR Code',
+                  'qrCode': os.environ['PAYZU_TEST_QR_CODE_TEXT'],
                   'clientReference': 'order-123',
-                  'virtualAccount': 'loja-centro-01'
               },
           )
 
@@ -2713,9 +2729,10 @@ paths:
         lang: bash
         label: cURL
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           http_code=$(curl --request GET \
-              --url 'https://api.pix.payzu.com.br/v1/withdraw/proof/PAYZU20260817B3PL8SG5WQ000000' \
-              --header "Authorization: Bearer $PAYZU_TOKEN" \
+              --url 'https://api.pix.sandbox.payzu.dev/v1/withdraw/proof/sb_00000000000000000000000000000003' \
+              --header "Authorization: Bearer $PAYZU_TEST_TOKEN" \
               --output resposta \
               --write-out '%{http_code}')
 
@@ -2728,14 +2745,15 @@ paths:
         lang: js
         label: Node.js
         source: |-
+          // Substitua os identificadores de exemplo pelos da sua conta de teste.
           import { writeFile } from 'node:fs/promises';
 
-          const url = 'https://api.pix.payzu.com.br/v1/withdraw/proof/PAYZU20260817B3PL8SG5WQ000000';
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/withdraw/proof/sb_00000000000000000000000000000003';
 
           const response = await fetch(url, {
             method: 'GET',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
             },
           });
 
@@ -2748,13 +2766,14 @@ paths:
         lang: python
         label: Python
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           import os
           import requests
 
           response = requests.get(
-              'https://api.pix.payzu.com.br/v1/withdraw/proof/PAYZU20260817B3PL8SG5WQ000000',
+              'https://api.pix.sandbox.payzu.dev/v1/withdraw/proof/sb_00000000000000000000000000000003',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
               },
           )
 
@@ -2863,18 +2882,18 @@ paths:
         label: cURL
         source: |-
           curl --request GET \
-            --url 'https://api.pix.payzu.com.br/v1/user' \
-            --header "Authorization: Bearer $PAYZU_TOKEN"
+            --url 'https://api.pix.sandbox.payzu.dev/v1/user' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN"
       - id: js
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/user';
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/user';
 
           const response = await fetch(url, {
             method: 'GET',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
             },
           });
 
@@ -2888,9 +2907,9 @@ paths:
           import requests
 
           response = requests.get(
-              'https://api.pix.payzu.com.br/v1/user',
+              'https://api.pix.sandbox.payzu.dev/v1/user',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
               },
           )
 
@@ -2968,18 +2987,18 @@ paths:
         label: cURL
         source: |-
           curl --request GET \
-            --url 'https://api.pix.payzu.com.br/v1/user/balance' \
-            --header "Authorization: Bearer $PAYZU_TOKEN"
+            --url 'https://api.pix.sandbox.payzu.dev/v1/user/balance' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN"
       - id: js
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/user/balance';
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/user/balance';
 
           const response = await fetch(url, {
             method: 'GET',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
             },
           });
 
@@ -2993,9 +3012,9 @@ paths:
           import requests
 
           response = requests.get(
-              'https://api.pix.payzu.com.br/v1/user/balance',
+              'https://api.pix.sandbox.payzu.dev/v1/user/balance',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
               },
           )
 
@@ -3342,18 +3361,18 @@ paths:
         label: cURL
         source: |-
           curl --request GET \
-            --url 'https://api.pix.payzu.com.br/v1/user/transactions' \
-            --header "Authorization: Bearer $PAYZU_TOKEN"
+            --url 'https://api.pix.sandbox.payzu.dev/v1/user/transactions' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN"
       - id: js
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/user/transactions';
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/user/transactions';
 
           const response = await fetch(url, {
             method: 'GET',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
             },
           });
 
@@ -3367,9 +3386,9 @@ paths:
           import requests
 
           response = requests.get(
-              'https://api.pix.payzu.com.br/v1/user/transactions',
+              'https://api.pix.sandbox.payzu.dev/v1/user/transactions',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
               },
           )
 
@@ -3437,7 +3456,7 @@ paths:
           type: string
         style: form
       - description: Filtra por callback URL
-        example: https://webhook.cool/
+        example: https://seu-sistema.example.com/webhooks/pix
         explode: true
         in: query
         name: url
@@ -3522,7 +3541,7 @@ paths:
                       hasNextPage: true
                     callbacks:
                     - id: cmh211yjm03ohs601kf7672du
-                      url: https://great-lock-79.webhook.cool
+                      url: https://seu-sistema.example.com/webhooks/pix
                       status: 200
                       transactionId: PAYZU20261022F7HD2NQ4XR000000
                       createdAt: 2025-10-22T13:26:53.219Z
@@ -3610,18 +3629,18 @@ paths:
         label: cURL
         source: |-
           curl --request GET \
-            --url 'https://api.pix.payzu.com.br/v1/user/callbacks' \
-            --header "Authorization: Bearer $PAYZU_TOKEN"
+            --url 'https://api.pix.sandbox.payzu.dev/v1/user/callbacks' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN"
       - id: js
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/user/callbacks';
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/user/callbacks';
 
           const response = await fetch(url, {
             method: 'GET',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
             },
           });
 
@@ -3635,9 +3654,9 @@ paths:
           import requests
 
           response = requests.get(
-              'https://api.pix.payzu.com.br/v1/user/callbacks',
+              'https://api.pix.sandbox.payzu.dev/v1/user/callbacks',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
               },
           )
 
@@ -3667,7 +3686,7 @@ paths:
                   summary: Log de um único callback
                   value:
                     id: cmh211yjm03ohs601kf7672du
-                    url: https://great-lock-79.webhook.cool
+                    url: https://seu-sistema.example.com/webhooks/pix
                     status: 200
                     transactionId: PAYZU20261022F7HD2NQ4XR000000
                     createdAt: 2025-10-22T13:26:53.219Z
@@ -3751,19 +3770,21 @@ paths:
         lang: bash
         label: cURL
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           curl --request GET \
-            --url 'https://api.pix.payzu.com.br/v1/user/callbacks/cm3w7l9v20001q8f2u6c1y4be' \
-            --header "Authorization: Bearer $PAYZU_TOKEN"
+            --url 'https://api.pix.sandbox.payzu.dev/v1/user/callbacks/sb_00000000000000000000000000000005' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN"
       - id: js
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/user/callbacks/cm3w7l9v20001q8f2u6c1y4be';
+          // Substitua os identificadores de exemplo pelos da sua conta de teste.
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/user/callbacks/sb_00000000000000000000000000000005';
 
           const response = await fetch(url, {
             method: 'GET',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
             },
           });
 
@@ -3773,13 +3794,14 @@ paths:
         lang: python
         label: Python
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           import os
           import requests
 
           response = requests.get(
-              'https://api.pix.payzu.com.br/v1/user/callbacks/cm3w7l9v20001q8f2u6c1y4be',
+              'https://api.pix.sandbox.payzu.dev/v1/user/callbacks/sb_00000000000000000000000000000005',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
               },
           )
 
@@ -4145,18 +4167,18 @@ paths:
         label: cURL
         source: |-
           curl --request GET \
-            --url 'https://api.pix.payzu.com.br/v1/user/infractions' \
-            --header "Authorization: Bearer $PAYZU_TOKEN"
+            --url 'https://api.pix.sandbox.payzu.dev/v1/user/infractions' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN"
       - id: js
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/user/infractions';
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/user/infractions';
 
           const response = await fetch(url, {
             method: 'GET',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
             },
           });
 
@@ -4170,9 +4192,9 @@ paths:
           import requests
 
           response = requests.get(
-              'https://api.pix.payzu.com.br/v1/user/infractions',
+              'https://api.pix.sandbox.payzu.dev/v1/user/infractions',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
               },
           )
 
@@ -4292,19 +4314,21 @@ paths:
         lang: bash
         label: cURL
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           curl --request GET \
-            --url 'https://api.pix.payzu.com.br/v1/user/infractions/cm3w7n2p60002q8f2h7d3z5cf' \
-            --header "Authorization: Bearer $PAYZU_TOKEN"
+            --url 'https://api.pix.sandbox.payzu.dev/v1/user/infractions/sb_00000000000000000000000000000006' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN"
       - id: js
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/user/infractions/cm3w7n2p60002q8f2h7d3z5cf';
+          // Substitua os identificadores de exemplo pelos da sua conta de teste.
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/user/infractions/sb_00000000000000000000000000000006';
 
           const response = await fetch(url, {
             method: 'GET',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
             },
           });
 
@@ -4314,13 +4338,14 @@ paths:
         lang: python
         label: Python
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           import os
           import requests
 
           response = requests.get(
-              'https://api.pix.payzu.com.br/v1/user/infractions/cm3w7n2p60002q8f2h7d3z5cf',
+              'https://api.pix.sandbox.payzu.dev/v1/user/infractions/sb_00000000000000000000000000000006',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
               },
           )
 
@@ -4414,19 +4439,21 @@ paths:
         lang: bash
         label: cURL
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           curl --request GET \
-            --url 'https://api.pix.payzu.com.br/v1/user/infractions/cm3w7n2p60002q8f2h7d3z5cf/defenses' \
-            --header "Authorization: Bearer $PAYZU_TOKEN"
+            --url 'https://api.pix.sandbox.payzu.dev/v1/user/infractions/sb_00000000000000000000000000000006/defenses' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN"
       - id: js
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/user/infractions/cm3w7n2p60002q8f2h7d3z5cf/defenses';
+          // Substitua os identificadores de exemplo pelos da sua conta de teste.
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/user/infractions/sb_00000000000000000000000000000006/defenses';
 
           const response = await fetch(url, {
             method: 'GET',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
             },
           });
 
@@ -4436,13 +4463,14 @@ paths:
         lang: python
         label: Python
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           import os
           import requests
 
           response = requests.get(
-              'https://api.pix.payzu.com.br/v1/user/infractions/cm3w7n2p60002q8f2h7d3z5cf/defenses',
+              'https://api.pix.sandbox.payzu.dev/v1/user/infractions/sb_00000000000000000000000000000006/defenses',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
               },
           )
 
@@ -4625,25 +4653,29 @@ paths:
         lang: bash
         label: cURL
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           curl --request POST \
-            --url 'https://api.pix.payzu.com.br/v1/user/infractions/cm3w7n2p60002q8f2h7d3z5cf/defenses' \
-            --header "Authorization: Bearer $PAYZU_TOKEN" \
+            --url 'https://api.pix.sandbox.payzu.dev/v1/user/infractions/sb_00000000000000000000000000000006/defenses' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN" \
             --form 'defense=A cobranca foi autorizada pelo titular. Comprovante em anexo.' \
-            --form 'files=@evidencia.pdf'
+            --form 'files=@evidencia.pdf;type=application/pdf'
       - id: js
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/user/infractions/cm3w7n2p60002q8f2h7d3z5cf/defenses';
+          // Substitua os identificadores de exemplo pelos da sua conta de teste.
+          import { readFile } from 'node:fs/promises';
+
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/user/infractions/sb_00000000000000000000000000000006/defenses';
 
           const form = new FormData();
           form.append('defense', 'A cobranca foi autorizada pelo titular. Comprovante em anexo.');
-          form.append('files', new Blob([/* conteudo do arquivo */]), 'evidencia.pdf');
+          form.append('files', new Blob([await readFile('evidencia.pdf')], { type: 'application/pdf' }), 'evidencia.pdf');
 
           const response = await fetch(url, {
             method: 'POST',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
             },
             body: form,
           });
@@ -4654,14 +4686,16 @@ paths:
         lang: python
         label: Python
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           import os
+          from pathlib import Path
           import requests
 
           response = requests.post(
-              'https://api.pix.payzu.com.br/v1/user/infractions/cm3w7n2p60002q8f2h7d3z5cf/defenses',
-              headers={'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}'},
+              'https://api.pix.sandbox.payzu.dev/v1/user/infractions/sb_00000000000000000000000000000006/defenses',
+              headers={'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}'},
               data={'defense': 'A cobranca foi autorizada pelo titular. Comprovante em anexo.'},
-              files={'files': open('evidencia.pdf', 'rb')},
+              files={'files': ('evidencia.pdf', Path('evidencia.pdf').read_bytes(), 'application/pdf')},
           )
 
           print(response.json())
@@ -4782,19 +4816,21 @@ paths:
         lang: bash
         label: cURL
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           curl --request GET \
-            --url 'https://api.pix.payzu.com.br/v1/user/infractions/cm3w7n2p60002q8f2h7d3z5cf/defenses/cm3w7p5r90003q8f2j8e4a6dg' \
-            --header "Authorization: Bearer $PAYZU_TOKEN"
+            --url 'https://api.pix.sandbox.payzu.dev/v1/user/infractions/sb_00000000000000000000000000000006/defenses/sb_00000000000000000000000000000007' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN"
       - id: js
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/user/infractions/cm3w7n2p60002q8f2h7d3z5cf/defenses/cm3w7p5r90003q8f2j8e4a6dg';
+          // Substitua os identificadores de exemplo pelos da sua conta de teste.
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/user/infractions/sb_00000000000000000000000000000006/defenses/sb_00000000000000000000000000000007';
 
           const response = await fetch(url, {
             method: 'GET',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
             },
           });
 
@@ -4804,13 +4840,14 @@ paths:
         lang: python
         label: Python
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           import os
           import requests
 
           response = requests.get(
-              'https://api.pix.payzu.com.br/v1/user/infractions/cm3w7n2p60002q8f2h7d3z5cf/defenses/cm3w7p5r90003q8f2j8e4a6dg',
+              'https://api.pix.sandbox.payzu.dev/v1/user/infractions/sb_00000000000000000000000000000006/defenses/sb_00000000000000000000000000000007',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
               },
           )
 
@@ -4996,19 +5033,21 @@ paths:
         lang: bash
         label: cURL
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           curl --request GET \
-            --url 'https://api.pix.payzu.com.br/v1/internal-transfer?id=PAYZU20260814T6NX1CV9MK000000' \
-            --header "Authorization: Bearer $PAYZU_TOKEN"
+            --url 'https://api.pix.sandbox.payzu.dev/v1/internal-transfer?id=sb_00000000000000000000000000000002' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN"
       - id: js
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/internal-transfer?id=PAYZU20260814T6NX1CV9MK000000';
+          // Substitua os identificadores de exemplo pelos da sua conta de teste.
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/internal-transfer?id=sb_00000000000000000000000000000002';
 
           const response = await fetch(url, {
             method: 'GET',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
             },
           });
 
@@ -5018,13 +5057,14 @@ paths:
         lang: python
         label: Python
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           import os
           import requests
 
           response = requests.get(
-              'https://api.pix.payzu.com.br/v1/internal-transfer?id=PAYZU20260814T6NX1CV9MK000000',
+              'https://api.pix.sandbox.payzu.dev/v1/internal-transfer?id=sb_00000000000000000000000000000002',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
               },
           )
 
@@ -5376,15 +5416,15 @@ paths:
         label: cURL
         source: |-
           curl --request POST \
-            --url 'https://api.pix.payzu.com.br/v1/internal-transfer' \
-            --header "Authorization: Bearer $PAYZU_TOKEN" \
+            --url 'https://api.pix.sandbox.payzu.dev/v1/internal-transfer' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN" \
             --header 'Content-Type: application/json' \
             --data '{
             "payerAccountNumber": "000000",
             "receiverAccountNumber": "987654",
             "amount": 100.5,
             "description": "Pagamento referente a fatura #1234",
-            "callbackUrl": "https://webhook.cool/",
+            "callbackUrl": "https://seu-sistema.example.com/webhooks/pix",
             "clientReference": "transfer_abc_123",
             "virtualAccount": "loja-centro-01"
           }'
@@ -5392,12 +5432,12 @@ paths:
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/internal-transfer';
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/internal-transfer';
 
           const response = await fetch(url, {
             method: 'POST',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
               'Content-Type': 'application/json',
             },
             body: JSON.stringify({
@@ -5405,7 +5445,7 @@ paths:
               receiverAccountNumber: '987654',
               amount: 100.5,
               description: 'Pagamento referente a fatura #1234',
-              callbackUrl: 'https://webhook.cool/',
+              callbackUrl: 'https://seu-sistema.example.com/webhooks/pix',
               clientReference: 'transfer_abc_123',
               virtualAccount: 'loja-centro-01'
             }),
@@ -5421,9 +5461,9 @@ paths:
           import requests
 
           response = requests.post(
-              'https://api.pix.payzu.com.br/v1/internal-transfer',
+              'https://api.pix.sandbox.payzu.dev/v1/internal-transfer',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
                   'Content-Type': 'application/json',
               },
               json={
@@ -5431,7 +5471,7 @@ paths:
                   'receiverAccountNumber': '987654',
                   'amount': 100.5,
                   'description': 'Pagamento referente a fatura #1234',
-                  'callbackUrl': 'https://webhook.cool/',
+                  'callbackUrl': 'https://seu-sistema.example.com/webhooks/pix',
                   'clientReference': 'transfer_abc_123',
                   'virtualAccount': 'loja-centro-01'
               },
@@ -5532,19 +5572,21 @@ paths:
         lang: bash
         label: cURL
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           curl --request GET \
-            --url 'https://api.pix.payzu.com.br/v1/user/transactions/PAYZU20260814T6NX1CV9MK000000' \
-            --header "Authorization: Bearer $PAYZU_TOKEN"
+            --url 'https://api.pix.sandbox.payzu.dev/v1/user/transactions/sb_00000000000000000000000000000002' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN"
       - id: js
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/user/transactions/PAYZU20260814T6NX1CV9MK000000';
+          // Substitua os identificadores de exemplo pelos da sua conta de teste.
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/user/transactions/sb_00000000000000000000000000000002';
 
           const response = await fetch(url, {
             method: 'GET',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
             },
           });
 
@@ -5554,13 +5596,14 @@ paths:
         lang: python
         label: Python
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           import os
           import requests
 
           response = requests.get(
-              'https://api.pix.payzu.com.br/v1/user/transactions/PAYZU20260814T6NX1CV9MK000000',
+              'https://api.pix.sandbox.payzu.dev/v1/user/transactions/sb_00000000000000000000000000000002',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
               },
           )
 
@@ -5757,18 +5800,18 @@ paths:
         label: cURL
         source: |-
           curl --request GET \
-            --url 'https://api.pix.payzu.com.br/v1/user/report' \
-            --header "Authorization: Bearer $PAYZU_TOKEN"
+            --url 'https://api.pix.sandbox.payzu.dev/v1/user/report' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN"
       - id: js
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/user/report';
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/user/report';
 
           const response = await fetch(url, {
             method: 'GET',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
             },
           });
 
@@ -5782,9 +5825,9 @@ paths:
           import requests
 
           response = requests.get(
-              'https://api.pix.payzu.com.br/v1/user/report',
+              'https://api.pix.sandbox.payzu.dev/v1/user/report',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
               },
           )
 
@@ -5924,8 +5967,8 @@ paths:
         label: cURL
         source: |-
           curl --request POST \
-            --url 'https://api.pix.payzu.com.br/v1/user/report' \
-            --header "Authorization: Bearer $PAYZU_TOKEN" \
+            --url 'https://api.pix.sandbox.payzu.dev/v1/user/report' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN" \
             --header 'Content-Type: application/json' \
             --data '{
             "dateFrom": "2026-07-01T00:00:00Z",
@@ -5941,12 +5984,12 @@ paths:
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/user/report';
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/user/report';
 
           const response = await fetch(url, {
             method: 'POST',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
               'Content-Type': 'application/json',
             },
             body: JSON.stringify({
@@ -5971,9 +6014,9 @@ paths:
           import requests
 
           response = requests.post(
-              'https://api.pix.payzu.com.br/v1/user/report',
+              'https://api.pix.sandbox.payzu.dev/v1/user/report',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
                   'Content-Type': 'application/json',
               },
               json={
@@ -6117,19 +6160,21 @@ paths:
         lang: bash
         label: cURL
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           curl --request GET \
-            --url 'https://api.pix.payzu.com.br/v1/user/report/01997c3a-8f21-7c4d-9e05-3b6a1d2f4c78' \
-            --header "Authorization: Bearer $PAYZU_TOKEN"
+            --url 'https://api.pix.sandbox.payzu.dev/v1/user/report/01997c3a-8f21-7c4d-9e05-3b6a1d2f4c78' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN"
       - id: js
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/user/report/01997c3a-8f21-7c4d-9e05-3b6a1d2f4c78';
+          // Substitua os identificadores de exemplo pelos da sua conta de teste.
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/user/report/01997c3a-8f21-7c4d-9e05-3b6a1d2f4c78';
 
           const response = await fetch(url, {
             method: 'GET',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
             },
           });
 
@@ -6139,13 +6184,14 @@ paths:
         lang: python
         label: Python
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           import os
           import requests
 
           response = requests.get(
-              'https://api.pix.payzu.com.br/v1/user/report/01997c3a-8f21-7c4d-9e05-3b6a1d2f4c78',
+              'https://api.pix.sandbox.payzu.dev/v1/user/report/01997c3a-8f21-7c4d-9e05-3b6a1d2f4c78',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
               },
           )
 
@@ -6311,19 +6357,21 @@ paths:
         lang: bash
         label: cURL
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           curl --request POST \
-            --url 'https://api.pix.payzu.com.br/v1/user/report/01997c3a-8f21-7c4d-9e05-3b6a1d2f4c78/download' \
-            --header "Authorization: Bearer $PAYZU_TOKEN"
+            --url 'https://api.pix.sandbox.payzu.dev/v1/user/report/01997c3a-8f21-7c4d-9e05-3b6a1d2f4c78/download' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN"
       - id: js
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/user/report/01997c3a-8f21-7c4d-9e05-3b6a1d2f4c78/download';
+          // Substitua os identificadores de exemplo pelos da sua conta de teste.
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/user/report/01997c3a-8f21-7c4d-9e05-3b6a1d2f4c78/download';
 
           const response = await fetch(url, {
             method: 'POST',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
             },
           });
 
@@ -6333,13 +6381,14 @@ paths:
         lang: python
         label: Python
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           import os
           import requests
 
           response = requests.post(
-              'https://api.pix.payzu.com.br/v1/user/report/01997c3a-8f21-7c4d-9e05-3b6a1d2f4c78/download',
+              'https://api.pix.sandbox.payzu.dev/v1/user/report/01997c3a-8f21-7c4d-9e05-3b6a1d2f4c78/download',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
               },
           )
 
@@ -6501,26 +6550,27 @@ paths:
         lang: bash
         label: cURL
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           # início em até 30 dias atrás e período de até 7 dias; aqui, de 00:00 UTC de hoje até agora
           curl --request POST \
-            --url 'https://api.pix.payzu.com.br/v1/user/callbacks/resend' \
-            --header "Authorization: Bearer $PAYZU_TOKEN" \
+            --url 'https://api.pix.sandbox.payzu.dev/v1/user/callbacks/resend' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN" \
             --header 'Content-Type: application/json' \
             --data @- <<EOF
           {
             "createdAtFrom": "$(date -u +%Y-%m-%dT00:00:00Z)",
             "createdAtTo": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
             "transactionIds": [
-              "PAYZU20260814T6NX1CV9MK000000"
+              "sb_00000000000000000000000000000002"
             ],
             "transactionTypes": [
               "DEPOSIT"
             ],
             "transactionStatus": [
-              "PENDING"
+              "COMPLETED"
             ],
             "transactionEndToEndIds": [
-              "E12345678202608121200ABCDEFGHIJK"
+              "SANDBOX-sb_00000000000000000000000000000002"
             ]
           }
           EOF
@@ -6528,7 +6578,8 @@ paths:
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/user/callbacks/resend';
+          // Substitua os identificadores de exemplo pelos da sua conta de teste.
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/user/callbacks/resend';
 
           // início em até 30 dias atrás e período de até 7 dias; aqui, de 00:00 UTC de hoje até agora
           const createdAtTo = new Date().toISOString();
@@ -6537,23 +6588,23 @@ paths:
           const response = await fetch(url, {
             method: 'POST',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
               'Content-Type': 'application/json',
             },
             body: JSON.stringify({
               createdAtFrom,
               createdAtTo,
               transactionIds: [
-                'PAYZU20260814T6NX1CV9MK000000'
+                'sb_00000000000000000000000000000002'
               ],
               transactionTypes: [
                 'DEPOSIT'
               ],
               transactionStatus: [
-                'PENDING'
+                'COMPLETED'
               ],
               transactionEndToEndIds: [
-                'E12345678202608121200ABCDEFGHIJK'
+                'SANDBOX-sb_00000000000000000000000000000002'
               ]
             }),
           });
@@ -6564,6 +6615,7 @@ paths:
         lang: python
         label: Python
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           import os
           from datetime import datetime, timezone
 
@@ -6573,25 +6625,25 @@ paths:
           now = datetime.now(timezone.utc)
 
           response = requests.post(
-              'https://api.pix.payzu.com.br/v1/user/callbacks/resend',
+              'https://api.pix.sandbox.payzu.dev/v1/user/callbacks/resend',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
                   'Content-Type': 'application/json',
               },
               json={
                   'createdAtFrom': now.strftime('%Y-%m-%dT00:00:00Z'),
                   'createdAtTo': now.strftime('%Y-%m-%dT%H:%M:%SZ'),
                   'transactionIds': [
-                      'PAYZU20260814T6NX1CV9MK000000'
+                      'sb_00000000000000000000000000000002'
                   ],
                   'transactionTypes': [
                       'DEPOSIT'
                   ],
                   'transactionStatus': [
-                      'PENDING'
+                      'COMPLETED'
                   ],
                   'transactionEndToEndIds': [
-                      'E12345678202608121200ABCDEFGHIJK'
+                      'SANDBOX-sb_00000000000000000000000000000002'
                   ]
               },
           )
@@ -6684,12 +6736,14 @@ paths:
             application/json:
               examples:
                 PZG404:
-                  summary: Transação não encontrada ou não possui callback configurado
+                  summary: "Transação ou lote de saques não encontrado, ou sem callback\
+                    \ configurado"
                   value:
                     status: ERROR
                     error: Not Found
                     errorCode: PZG404
-                    message: Transação não encontrada ou não possui callback configurado
+                    message: "Transação ou lote de saques não encontrado, ou sem callback\
+                      \ configurado"
                     statusCode: 404
                     requestId: cmbz0f8qk0001js04hp3e2n0f
               schema:
@@ -6722,19 +6776,21 @@ paths:
         lang: bash
         label: cURL
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           curl --request POST \
-            --url 'https://api.pix.payzu.com.br/v1/user/callbacks/resend/PAYZU20260814T6NX1CV9MK000000' \
-            --header "Authorization: Bearer $PAYZU_TOKEN"
+            --url 'https://api.pix.sandbox.payzu.dev/v1/user/callbacks/resend/sb_00000000000000000000000000000002' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN"
       - id: js
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/user/callbacks/resend/PAYZU20260814T6NX1CV9MK000000';
+          // Substitua os identificadores de exemplo pelos da sua conta de teste.
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/user/callbacks/resend/sb_00000000000000000000000000000002';
 
           const response = await fetch(url, {
             method: 'POST',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
             },
           });
 
@@ -6744,13 +6800,14 @@ paths:
         lang: python
         label: Python
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           import os
           import requests
 
           response = requests.post(
-              'https://api.pix.payzu.com.br/v1/user/callbacks/resend/PAYZU20260814T6NX1CV9MK000000',
+              'https://api.pix.sandbox.payzu.dev/v1/user/callbacks/resend/sb_00000000000000000000000000000002',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
               },
           )
 
@@ -6873,9 +6930,10 @@ paths:
         lang: bash
         label: cURL
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           http_code=$(curl --request GET \
-              --url 'https://api.pix.payzu.com.br/v1/pix/qr-code/PAYZU20260814T6NX1CV9MK000000' \
-              --header "Authorization: Bearer $PAYZU_TOKEN" \
+              --url 'https://api.pix.sandbox.payzu.dev/v1/pix/qr-code/sb_00000000000000000000000000000002' \
+              --header "Authorization: Bearer $PAYZU_TEST_TOKEN" \
               --output resposta \
               --write-out '%{http_code}')
 
@@ -6888,14 +6946,15 @@ paths:
         lang: js
         label: Node.js
         source: |-
+          // Substitua os identificadores de exemplo pelos da sua conta de teste.
           import { writeFile } from 'node:fs/promises';
 
-          const url = 'https://api.pix.payzu.com.br/v1/pix/qr-code/PAYZU20260814T6NX1CV9MK000000';
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/pix/qr-code/sb_00000000000000000000000000000002';
 
           const response = await fetch(url, {
             method: 'GET',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
             },
           });
 
@@ -6908,13 +6967,14 @@ paths:
         lang: python
         label: Python
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           import os
           import requests
 
           response = requests.get(
-              'https://api.pix.payzu.com.br/v1/pix/qr-code/PAYZU20260814T6NX1CV9MK000000',
+              'https://api.pix.sandbox.payzu.dev/v1/pix/qr-code/sb_00000000000000000000000000000002',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
               },
           )
 
@@ -6984,15 +7044,25 @@ paths:
                     endToEndId: E12345678202508101200abcdef01234
                     clientReference: pedido-42
                     refundEndToEndId: null
-                    refundAmount: 30.5
+                    refundAmount: null
                     refundStatus: PENDING
-                    refundReason: CUSTOMER_REQUEST
-                    refundDescription: Devolução parcial
+                    refundReason: null
+                    refundDescription: null
                     refundedAt: null
                     cancellationReason: null
                     paidAt: 2025-08-10T12:00:00.000Z
                     createdAt: 2025-08-10T11:59:00.000Z
                     updatedAt: 2026-08-11T09:00:00.000Z
+                    refunds:
+                    - id: cmf0w1t3l0001qk08refund01
+                      amount: 30.5
+                      reason: CUSTOMER_REQUEST
+                      description: Devolução parcial
+                      status: PENDING
+                      endToEndId: null
+                      refundedAt: null
+                      createdAt: 2026-08-11T09:00:00.000Z
+                      updatedAt: 2026-08-11T09:00:00.000Z
               schema:
                 $ref: "#/components/schemas/TransactionWithRefunds"
           description: Devolução enfileirada
@@ -7257,9 +7327,10 @@ paths:
         lang: bash
         label: cURL
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           curl --request POST \
-            --url 'https://api.pix.payzu.com.br/v1/refund/PAYZU20260814T6NX1CV9MK000000' \
-            --header "Authorization: Bearer $PAYZU_TOKEN" \
+            --url 'https://api.pix.sandbox.payzu.dev/v1/refund/sb_00000000000000000000000000000002' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN" \
             --header 'Content-Type: application/json' \
             --data '{
             "amount": 30.5,
@@ -7270,12 +7341,13 @@ paths:
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/refund/PAYZU20260814T6NX1CV9MK000000';
+          // Substitua os identificadores de exemplo pelos da sua conta de teste.
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/refund/sb_00000000000000000000000000000002';
 
           const response = await fetch(url, {
             method: 'POST',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
               'Content-Type': 'application/json',
             },
             body: JSON.stringify({
@@ -7291,13 +7363,14 @@ paths:
         lang: python
         label: Python
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           import os
           import requests
 
           response = requests.post(
-              'https://api.pix.payzu.com.br/v1/refund/PAYZU20260814T6NX1CV9MK000000',
+              'https://api.pix.sandbox.payzu.dev/v1/refund/sb_00000000000000000000000000000002',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
                   'Content-Type': 'application/json',
               },
               json={
@@ -7418,18 +7491,18 @@ paths:
         label: cURL
         source: |-
           curl --request GET \
-            --url 'https://api.pix.payzu.com.br/v1/user/webhooks' \
-            --header "Authorization: Bearer $PAYZU_TOKEN"
+            --url 'https://api.pix.sandbox.payzu.dev/v1/user/webhooks' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN"
       - id: js
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/user/webhooks';
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/user/webhooks';
 
           const response = await fetch(url, {
             method: 'GET',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
             },
           });
 
@@ -7443,9 +7516,9 @@ paths:
           import requests
 
           response = requests.get(
-              'https://api.pix.payzu.com.br/v1/user/webhooks',
+              'https://api.pix.sandbox.payzu.dev/v1/user/webhooks',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
               },
           )
 
@@ -7593,12 +7666,12 @@ paths:
         label: cURL
         source: |-
           curl --request POST \
-            --url 'https://api.pix.payzu.com.br/v1/user/webhooks' \
-            --header "Authorization: Bearer $PAYZU_TOKEN" \
+            --url 'https://api.pix.sandbox.payzu.dev/v1/user/webhooks' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN" \
             --header 'Content-Type: application/json' \
             --data '{
-            "url": "https://sualoja.com.br/webhook",
-            "events": [],
+            "url": "https://seu-sistema.example.com/webhooks/pix",
+            "events": ["TRANSACTION_PENDING", "TRANSACTION_COMPLETED"],
             "generateSecret": false,
             "active": true
           }'
@@ -7606,17 +7679,17 @@ paths:
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/user/webhooks';
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/user/webhooks';
 
           const response = await fetch(url, {
             method: 'POST',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
               'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-              url: 'https://sualoja.com.br/webhook',
-              events: [],
+              url: 'https://seu-sistema.example.com/webhooks/pix',
+              events: ['TRANSACTION_PENDING', 'TRANSACTION_COMPLETED'],
               generateSecret: false,
               active: true
             }),
@@ -7632,14 +7705,14 @@ paths:
           import requests
 
           response = requests.post(
-              'https://api.pix.payzu.com.br/v1/user/webhooks',
+              'https://api.pix.sandbox.payzu.dev/v1/user/webhooks',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
                   'Content-Type': 'application/json',
               },
               json={
-                  'url': 'https://sualoja.com.br/webhook',
-                  'events': [],
+                  'url': 'https://seu-sistema.example.com/webhooks/pix',
+                  'events': ['TRANSACTION_PENDING', 'TRANSACTION_COMPLETED'],
                   'generateSecret': False,
                   'active': True
               },
@@ -7776,19 +7849,21 @@ paths:
         lang: bash
         label: cURL
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           curl --request DELETE \
-            --url 'https://api.pix.payzu.com.br/v1/user/webhooks/cm3w7k1t40000q8f2r5b9x3ad' \
-            --header "Authorization: Bearer $PAYZU_TOKEN"
+            --url 'https://api.pix.sandbox.payzu.dev/v1/user/webhooks/sb_00000000000000000000000000000004' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN"
       - id: js
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/user/webhooks/cm3w7k1t40000q8f2r5b9x3ad';
+          // Substitua os identificadores de exemplo pelos da sua conta de teste.
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/user/webhooks/sb_00000000000000000000000000000004';
 
           const response = await fetch(url, {
             method: 'DELETE',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
             },
           });
 
@@ -7797,13 +7872,14 @@ paths:
         lang: python
         label: Python
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           import os
           import requests
 
           response = requests.delete(
-              'https://api.pix.payzu.com.br/v1/user/webhooks/cm3w7k1t40000q8f2r5b9x3ad',
+              'https://api.pix.sandbox.payzu.dev/v1/user/webhooks/sb_00000000000000000000000000000004',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
               },
           )
 
@@ -7930,19 +8006,21 @@ paths:
         lang: bash
         label: cURL
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           curl --request GET \
-            --url 'https://api.pix.payzu.com.br/v1/user/webhooks/cm3w7k1t40000q8f2r5b9x3ad' \
-            --header "Authorization: Bearer $PAYZU_TOKEN"
+            --url 'https://api.pix.sandbox.payzu.dev/v1/user/webhooks/sb_00000000000000000000000000000004' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN"
       - id: js
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/user/webhooks/cm3w7k1t40000q8f2r5b9x3ad';
+          // Substitua os identificadores de exemplo pelos da sua conta de teste.
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/user/webhooks/sb_00000000000000000000000000000004';
 
           const response = await fetch(url, {
             method: 'GET',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
             },
           });
 
@@ -7952,13 +8030,14 @@ paths:
         lang: python
         label: Python
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           import os
           import requests
 
           response = requests.get(
-              'https://api.pix.payzu.com.br/v1/user/webhooks/cm3w7k1t40000q8f2r5b9x3ad',
+              'https://api.pix.sandbox.payzu.dev/v1/user/webhooks/sb_00000000000000000000000000000004',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
               },
           )
 
@@ -8130,12 +8209,13 @@ paths:
         lang: bash
         label: cURL
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           curl --request PATCH \
-            --url 'https://api.pix.payzu.com.br/v1/user/webhooks/cm3w7k1t40000q8f2r5b9x3ad' \
-            --header "Authorization: Bearer $PAYZU_TOKEN" \
+            --url 'https://api.pix.sandbox.payzu.dev/v1/user/webhooks/sb_00000000000000000000000000000004' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN" \
             --header 'Content-Type: application/json' \
             --data '{
-            "url": "https://sualoja.com.br/webhook",
+            "url": "https://seu-sistema.example.com/webhooks/pix",
             "active": true,
             "events": [
               "TRANSACTION_PENDING"
@@ -8145,16 +8225,17 @@ paths:
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/user/webhooks/cm3w7k1t40000q8f2r5b9x3ad';
+          // Substitua os identificadores de exemplo pelos da sua conta de teste.
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/user/webhooks/sb_00000000000000000000000000000004';
 
           const response = await fetch(url, {
             method: 'PATCH',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
               'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-              url: 'https://sualoja.com.br/webhook',
+              url: 'https://seu-sistema.example.com/webhooks/pix',
               active: true,
               events: [
                 'TRANSACTION_PENDING'
@@ -8168,17 +8249,18 @@ paths:
         lang: python
         label: Python
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           import os
           import requests
 
           response = requests.patch(
-              'https://api.pix.payzu.com.br/v1/user/webhooks/cm3w7k1t40000q8f2r5b9x3ad',
+              'https://api.pix.sandbox.payzu.dev/v1/user/webhooks/sb_00000000000000000000000000000004',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
                   'Content-Type': 'application/json',
               },
               json={
-                  'url': 'https://sualoja.com.br/webhook',
+                  'url': 'https://seu-sistema.example.com/webhooks/pix',
                   'active': True,
                   'events': [
                       'TRANSACTION_PENDING'
@@ -8326,19 +8408,21 @@ paths:
         lang: bash
         label: cURL
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           curl --request POST \
-            --url 'https://api.pix.payzu.com.br/v1/user/webhooks/cm3w7k1t40000q8f2r5b9x3ad/rotate-secret' \
-            --header "Authorization: Bearer $PAYZU_TOKEN"
+            --url 'https://api.pix.sandbox.payzu.dev/v1/user/webhooks/sb_00000000000000000000000000000004/rotate-secret' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN"
       - id: js
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/user/webhooks/cm3w7k1t40000q8f2r5b9x3ad/rotate-secret';
+          // Substitua os identificadores de exemplo pelos da sua conta de teste.
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/user/webhooks/sb_00000000000000000000000000000004/rotate-secret';
 
           const response = await fetch(url, {
             method: 'POST',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
             },
           });
 
@@ -8348,13 +8432,14 @@ paths:
         lang: python
         label: Python
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           import os
           import requests
 
           response = requests.post(
-              'https://api.pix.payzu.com.br/v1/user/webhooks/cm3w7k1t40000q8f2r5b9x3ad/rotate-secret',
+              'https://api.pix.sandbox.payzu.dev/v1/user/webhooks/sb_00000000000000000000000000000004/rotate-secret',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
               },
           )
 
@@ -8476,18 +8561,18 @@ paths:
         label: cURL
         source: |-
           curl --request GET \
-            --url 'https://api.pix.payzu.com.br/v1/user/webhooks/sent/quantity' \
-            --header "Authorization: Bearer $PAYZU_TOKEN"
+            --url 'https://api.pix.sandbox.payzu.dev/v1/user/webhooks/sent/quantity' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN"
       - id: js
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/user/webhooks/sent/quantity';
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/user/webhooks/sent/quantity';
 
           const response = await fetch(url, {
             method: 'GET',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
             },
           });
 
@@ -8501,9 +8586,9 @@ paths:
           import requests
 
           response = requests.get(
-              'https://api.pix.payzu.com.br/v1/user/webhooks/sent/quantity',
+              'https://api.pix.sandbox.payzu.dev/v1/user/webhooks/sent/quantity',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
               },
           )
 
@@ -8628,19 +8713,21 @@ paths:
         lang: bash
         label: cURL
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           curl --request GET \
-            --url 'https://api.pix.payzu.com.br/v1/user/webhooks/cm3w7k1t40000q8f2r5b9x3ad/sent/cm3w7l9v20001q8f2u6c1y4be' \
-            --header "Authorization: Bearer $PAYZU_TOKEN"
+            --url 'https://api.pix.sandbox.payzu.dev/v1/user/webhooks/sb_00000000000000000000000000000004/sent/sb_00000000000000000000000000000005' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN"
       - id: js
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/user/webhooks/cm3w7k1t40000q8f2r5b9x3ad/sent/cm3w7l9v20001q8f2u6c1y4be';
+          // Substitua os identificadores de exemplo pelos da sua conta de teste.
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/user/webhooks/sb_00000000000000000000000000000004/sent/sb_00000000000000000000000000000005';
 
           const response = await fetch(url, {
             method: 'GET',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
             },
           });
 
@@ -8650,13 +8737,14 @@ paths:
         lang: python
         label: Python
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           import os
           import requests
 
           response = requests.get(
-              'https://api.pix.payzu.com.br/v1/user/webhooks/cm3w7k1t40000q8f2r5b9x3ad/sent/cm3w7l9v20001q8f2u6c1y4be',
+              'https://api.pix.sandbox.payzu.dev/v1/user/webhooks/sb_00000000000000000000000000000004/sent/sb_00000000000000000000000000000005',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
               },
           )
 
@@ -8837,19 +8925,21 @@ paths:
         lang: bash
         label: cURL
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           curl --request POST \
-            --url 'https://api.pix.payzu.com.br/v1/user/callbacks/resend/webhook/cm3w7k1t40000q8f2r5b9x3ad' \
-            --header "Authorization: Bearer $PAYZU_TOKEN"
+            --url 'https://api.pix.sandbox.payzu.dev/v1/user/callbacks/resend/webhook/sb_00000000000000000000000000000004' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN"
       - id: js
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/user/callbacks/resend/webhook/cm3w7k1t40000q8f2r5b9x3ad';
+          // Substitua os identificadores de exemplo pelos da sua conta de teste.
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/user/callbacks/resend/webhook/sb_00000000000000000000000000000004';
 
           const response = await fetch(url, {
             method: 'POST',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
             },
           });
 
@@ -8859,13 +8949,14 @@ paths:
         lang: python
         label: Python
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           import os
           import requests
 
           response = requests.post(
-              'https://api.pix.payzu.com.br/v1/user/callbacks/resend/webhook/cm3w7k1t40000q8f2r5b9x3ad',
+              'https://api.pix.sandbox.payzu.dev/v1/user/callbacks/resend/webhook/sb_00000000000000000000000000000004',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
               },
           )
 
@@ -9046,29 +9137,30 @@ paths:
         lang: bash
         label: cURL
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           # início em até 30 dias atrás e período de até 7 dias; aqui, de 00:00 UTC de hoje até agora
           curl --request POST \
-            --url 'https://api.pix.payzu.com.br/v1/user/callbacks/resend/webhook' \
-            --header "Authorization: Bearer $PAYZU_TOKEN" \
+            --url 'https://api.pix.sandbox.payzu.dev/v1/user/callbacks/resend/webhook' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN" \
             --header 'Content-Type: application/json' \
             --data @- <<EOF
           {
             "createdAtFrom": "$(date -u +%Y-%m-%dT00:00:00Z)",
             "createdAtTo": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
             "webhookIds": [
-              "cm3w7k1t40000q8f2r5b9x3ad"
+              "sb_00000000000000000000000000000004"
             ],
             "transactionIds": [
-              "PAYZU20260814T6NX1CV9MK000000"
+              "sb_00000000000000000000000000000002"
             ],
             "transactionTypes": [
               "DEPOSIT"
             ],
             "transactionStatus": [
-              "PENDING"
+              "COMPLETED"
             ],
             "transactionEndToEndIds": [
-              "E12345678202608121200ABCDEFGHIJK"
+              "SANDBOX-sb_00000000000000000000000000000002"
             ]
           }
           EOF
@@ -9076,7 +9168,8 @@ paths:
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/user/callbacks/resend/webhook';
+          // Substitua os identificadores de exemplo pelos da sua conta de teste.
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/user/callbacks/resend/webhook';
 
           // início em até 30 dias atrás e período de até 7 dias; aqui, de 00:00 UTC de hoje até agora
           const createdAtTo = new Date().toISOString();
@@ -9085,26 +9178,26 @@ paths:
           const response = await fetch(url, {
             method: 'POST',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
               'Content-Type': 'application/json',
             },
             body: JSON.stringify({
               createdAtFrom,
               createdAtTo,
               webhookIds: [
-                'cm3w7k1t40000q8f2r5b9x3ad'
+                'sb_00000000000000000000000000000004'
               ],
               transactionIds: [
-                'PAYZU20260814T6NX1CV9MK000000'
+                'sb_00000000000000000000000000000002'
               ],
               transactionTypes: [
                 'DEPOSIT'
               ],
               transactionStatus: [
-                'PENDING'
+                'COMPLETED'
               ],
               transactionEndToEndIds: [
-                'E12345678202608121200ABCDEFGHIJK'
+                'SANDBOX-sb_00000000000000000000000000000002'
               ]
             }),
           });
@@ -9115,6 +9208,7 @@ paths:
         lang: python
         label: Python
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           import os
           from datetime import datetime, timezone
 
@@ -9124,28 +9218,28 @@ paths:
           now = datetime.now(timezone.utc)
 
           response = requests.post(
-              'https://api.pix.payzu.com.br/v1/user/callbacks/resend/webhook',
+              'https://api.pix.sandbox.payzu.dev/v1/user/callbacks/resend/webhook',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
                   'Content-Type': 'application/json',
               },
               json={
                   'createdAtFrom': now.strftime('%Y-%m-%dT00:00:00Z'),
                   'createdAtTo': now.strftime('%Y-%m-%dT%H:%M:%SZ'),
                   'webhookIds': [
-                      'cm3w7k1t40000q8f2r5b9x3ad'
+                      'sb_00000000000000000000000000000004'
                   ],
                   'transactionIds': [
-                      'PAYZU20260814T6NX1CV9MK000000'
+                      'sb_00000000000000000000000000000002'
                   ],
                   'transactionTypes': [
                       'DEPOSIT'
                   ],
                   'transactionStatus': [
-                      'PENDING'
+                      'COMPLETED'
                   ],
                   'transactionEndToEndIds': [
-                      'E12345678202608121200ABCDEFGHIJK'
+                      'SANDBOX-sb_00000000000000000000000000000002'
                   ]
               },
           )
@@ -9385,18 +9479,18 @@ paths:
         label: cURL
         source: |-
           curl --request GET \
-            --url 'https://api.pix.payzu.com.br/v1/user/bank-statements?createdAtFrom=2026-08-01T00%3A00%3A00-03%3A00&createdAtTo=2026-08-31T23%3A59%3A59-03%3A00' \
-            --header "Authorization: Bearer $PAYZU_TOKEN"
+            --url 'https://api.pix.sandbox.payzu.dev/v1/user/bank-statements?createdAtFrom=2026-08-01T00%3A00%3A00-03%3A00&createdAtTo=2026-08-31T23%3A59%3A59-03%3A00' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN"
       - id: js
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/user/bank-statements?createdAtFrom=2026-08-01T00%3A00%3A00-03%3A00&createdAtTo=2026-08-31T23%3A59%3A59-03%3A00';
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/user/bank-statements?createdAtFrom=2026-08-01T00%3A00%3A00-03%3A00&createdAtTo=2026-08-31T23%3A59%3A59-03%3A00';
 
           const response = await fetch(url, {
             method: 'GET',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
             },
           });
 
@@ -9410,9 +9504,9 @@ paths:
           import requests
 
           response = requests.get(
-              'https://api.pix.payzu.com.br/v1/user/bank-statements?createdAtFrom=2026-08-01T00%3A00%3A00-03%3A00&createdAtTo=2026-08-31T23%3A59%3A59-03%3A00',
+              'https://api.pix.sandbox.payzu.dev/v1/user/bank-statements?createdAtFrom=2026-08-01T00%3A00%3A00-03%3A00&createdAtTo=2026-08-31T23%3A59%3A59-03%3A00',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
               },
           )
 
@@ -9509,19 +9603,21 @@ paths:
         lang: bash
         label: cURL
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           curl --request GET \
-            --url 'https://api.pix.payzu.com.br/v1/user/bank-statements/cm3w7q8s10004q8f2k9f5b7eh' \
-            --header "Authorization: Bearer $PAYZU_TOKEN"
+            --url 'https://api.pix.sandbox.payzu.dev/v1/user/bank-statements/sb_00000000000000000000000000000008' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN"
       - id: js
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/user/bank-statements/cm3w7q8s10004q8f2k9f5b7eh';
+          // Substitua os identificadores de exemplo pelos da sua conta de teste.
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/user/bank-statements/sb_00000000000000000000000000000008';
 
           const response = await fetch(url, {
             method: 'GET',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
             },
           });
 
@@ -9531,13 +9627,14 @@ paths:
         lang: python
         label: Python
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           import os
           import requests
 
           response = requests.get(
-              'https://api.pix.payzu.com.br/v1/user/bank-statements/cm3w7q8s10004q8f2k9f5b7eh',
+              'https://api.pix.sandbox.payzu.dev/v1/user/bank-statements/sb_00000000000000000000000000000008',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
               },
           )
 
@@ -9634,18 +9731,18 @@ paths:
         label: cURL
         source: |-
           curl --request GET \
-            --url 'https://api.pix.payzu.com.br/v1/user/pix-keys' \
-            --header "Authorization: Bearer $PAYZU_TOKEN"
+            --url 'https://api.pix.sandbox.payzu.dev/v1/user/pix-keys' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN"
       - id: js
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/user/pix-keys';
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/user/pix-keys';
 
           const response = await fetch(url, {
             method: 'GET',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
             },
           });
 
@@ -9659,9 +9756,9 @@ paths:
           import requests
 
           response = requests.get(
-              'https://api.pix.payzu.com.br/v1/user/pix-keys',
+              'https://api.pix.sandbox.payzu.dev/v1/user/pix-keys',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
               },
           )
 
@@ -9886,18 +9983,18 @@ paths:
         label: cURL
         source: |-
           curl --request GET \
-            --url 'https://api.pix.payzu.com.br/v1/user/deposit-pending' \
-            --header "Authorization: Bearer $PAYZU_TOKEN"
+            --url 'https://api.pix.sandbox.payzu.dev/v1/user/deposit-pending' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN"
       - id: js
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/user/deposit-pending';
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/user/deposit-pending';
 
           const response = await fetch(url, {
             method: 'GET',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
             },
           });
 
@@ -9911,9 +10008,9 @@ paths:
           import requests
 
           response = requests.get(
-              'https://api.pix.payzu.com.br/v1/user/deposit-pending',
+              'https://api.pix.sandbox.payzu.dev/v1/user/deposit-pending',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
               },
           )
 
@@ -10010,19 +10107,21 @@ paths:
         lang: bash
         label: cURL
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           curl --request GET \
-            --url 'https://api.pix.payzu.com.br/v1/user/deposit-pending/cm3w7r1u50005q8f2m1g6c8fj' \
-            --header "Authorization: Bearer $PAYZU_TOKEN"
+            --url 'https://api.pix.sandbox.payzu.dev/v1/user/deposit-pending/sb_00000000000000000000000000000009' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN"
       - id: js
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/user/deposit-pending/cm3w7r1u50005q8f2m1g6c8fj';
+          // Substitua os identificadores de exemplo pelos da sua conta de teste.
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/user/deposit-pending/sb_00000000000000000000000000000009';
 
           const response = await fetch(url, {
             method: 'GET',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
             },
           });
 
@@ -10032,13 +10131,14 @@ paths:
         lang: python
         label: Python
         source: |-
+          # Substitua os identificadores de exemplo pelos da sua conta de teste.
           import os
           import requests
 
           response = requests.get(
-              'https://api.pix.payzu.com.br/v1/user/deposit-pending/cm3w7r1u50005q8f2m1g6c8fj',
+              'https://api.pix.sandbox.payzu.dev/v1/user/deposit-pending/sb_00000000000000000000000000000009',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
               },
           )
 
@@ -10236,18 +10336,18 @@ paths:
         label: cURL
         source: |-
           curl --request GET \
-            --url 'https://api.pix.payzu.com.br/v1/user/summary' \
-            --header "Authorization: Bearer $PAYZU_TOKEN"
+            --url 'https://api.pix.sandbox.payzu.dev/v1/user/summary' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN"
       - id: js
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/user/summary';
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/user/summary';
 
           const response = await fetch(url, {
             method: 'GET',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
             },
           });
 
@@ -10261,9 +10361,9 @@ paths:
           import requests
 
           response = requests.get(
-              'https://api.pix.payzu.com.br/v1/user/summary',
+              'https://api.pix.sandbox.payzu.dev/v1/user/summary',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
               },
           )
 
@@ -10360,18 +10460,18 @@ paths:
         label: cURL
         source: |-
           curl --request POST \
-            --url 'https://api.pix.payzu.com.br/v1/user/callbacks/secret' \
-            --header "Authorization: Bearer $PAYZU_TOKEN"
+            --url 'https://api.pix.sandbox.payzu.dev/v1/user/callbacks/secret' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN"
       - id: js
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/user/callbacks/secret';
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/user/callbacks/secret';
 
           const response = await fetch(url, {
             method: 'POST',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
             },
           });
 
@@ -10385,9 +10485,9 @@ paths:
           import requests
 
           response = requests.post(
-              'https://api.pix.payzu.com.br/v1/user/callbacks/secret',
+              'https://api.pix.sandbox.payzu.dev/v1/user/callbacks/secret',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
               },
           )
 
@@ -10482,18 +10582,18 @@ paths:
         label: cURL
         source: |-
           curl --request PATCH \
-            --url 'https://api.pix.payzu.com.br/v1/user/callbacks/secret/rotate' \
-            --header "Authorization: Bearer $PAYZU_TOKEN"
+            --url 'https://api.pix.sandbox.payzu.dev/v1/user/callbacks/secret/rotate' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN"
       - id: js
         lang: js
         label: Node.js
         source: |-
-          const url = 'https://api.pix.payzu.com.br/v1/user/callbacks/secret/rotate';
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/user/callbacks/secret/rotate';
 
           const response = await fetch(url, {
             method: 'PATCH',
             headers: {
-              Authorization: `Bearer ${process.env.PAYZU_TOKEN}`,
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
             },
           });
 
@@ -10507,9 +10607,9 @@ paths:
           import requests
 
           response = requests.patch(
-              'https://api.pix.payzu.com.br/v1/user/callbacks/secret/rotate',
+              'https://api.pix.sandbox.payzu.dev/v1/user/callbacks/secret/rotate',
               headers={
-                  'Authorization': f'Bearer {os.environ["PAYZU_TOKEN"]}',
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
               },
           )
 
@@ -10649,6 +10749,44 @@ paths:
       summary: Listar CNPJs autorizados
       tags:
       - Allowlist
+      x-codeSamples:
+      - id: curl
+        lang: bash
+        label: cURL
+        source: |-
+          curl --request GET \
+            --url 'https://api.pix.sandbox.payzu.dev/v1/user/whitelist/cnpj' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN"
+      - id: js
+        lang: js
+        label: Node.js
+        source: |-
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/user/whitelist/cnpj';
+
+          const response = await fetch(url, {
+            method: 'GET',
+            headers: {
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
+            },
+          });
+
+          const data = await response.json();
+          console.log(data);
+      - id: python
+        lang: python
+        label: Python
+        source: |-
+          import os
+          import requests
+
+          response = requests.get(
+              'https://api.pix.sandbox.payzu.dev/v1/user/whitelist/cnpj',
+              headers={
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
+              },
+          )
+
+          print(response.json())
       x-accepts:
       - application/json
   /user/whitelist/pix-key:
@@ -10785,6 +10923,44 @@ paths:
       summary: Listar chaves Pix autorizadas
       tags:
       - Allowlist
+      x-codeSamples:
+      - id: curl
+        lang: bash
+        label: cURL
+        source: |-
+          curl --request GET \
+            --url 'https://api.pix.sandbox.payzu.dev/v1/user/whitelist/pix-key' \
+            --header "Authorization: Bearer $PAYZU_TEST_TOKEN"
+      - id: js
+        lang: js
+        label: Node.js
+        source: |-
+          const url = 'https://api.pix.sandbox.payzu.dev/v1/user/whitelist/pix-key';
+
+          const response = await fetch(url, {
+            method: 'GET',
+            headers: {
+              Authorization: `Bearer ${process.env.PAYZU_TEST_TOKEN}`,
+            },
+          });
+
+          const data = await response.json();
+          console.log(data);
+      - id: python
+        lang: python
+        label: Python
+        source: |-
+          import os
+          import requests
+
+          response = requests.get(
+              'https://api.pix.sandbox.payzu.dev/v1/user/whitelist/pix-key',
+              headers={
+                  'Authorization': f'Bearer {os.environ["PAYZU_TEST_TOKEN"]}',
+              },
+          )
+
+          print(response.json())
       x-accepts:
       - application/json
 components:
@@ -11521,7 +11697,7 @@ components:
         amount: 10.9
         generatedDocument: "12345678901"
         clientReference: order_12345
-        callbackUrl: https://webhook.cool/
+        callbackUrl: https://seu-sistema.example.com/webhooks/pix
         generatedEmail: john.doe@example.com
         virtualAccount: loja-centro-01
       properties:
@@ -11533,7 +11709,7 @@ components:
         callbackUrl:
           description: "URL para notificações da transação: http ou https, pública,\
             \ sem usuário e senha e sem IPv6 literal."
-          example: https://webhook.cool/
+          example: https://seu-sistema.example.com/webhooks/pix
           format: uri
           pattern: ^https?://
           type: string
@@ -11594,7 +11770,7 @@ components:
         amount: 2
         clientReference: withdraw_98765
         description: Weekly payout
-        callbackUrl: https://webhook.cool/
+        callbackUrl: https://seu-sistema.example.com/webhooks/pix
         virtualAccount: loja-centro-01
         pixKey: teste@teste.com
       properties:
@@ -11623,7 +11799,7 @@ components:
         callbackUrl:
           description: "URL para notificações da transação: http ou https, pública,\
             \ sem usuário e senha e sem IPv6 literal."
-          example: https://webhook.cool/
+          example: https://seu-sistema.example.com/webhooks/pix
           format: uri
           pattern: ^https?://
           type: string
@@ -11654,7 +11830,7 @@ components:
         qrCode: 00020101021226780014br.gov.bcb.pix2556api.payzu/pix/qr/v2/013318d6-2d7d-479e-8bb3-b5c7b9da688c5204000053039865802BR5905PAYZU6008SAOPAULO6217051320260118278956304FEFF
         clientReference: order-123
         description: Pagamento via QR Code
-        callbackUrl: https://webhook.cool/
+        callbackUrl: https://seu-sistema.example.com/webhooks/pix
         virtualAccount: loja-centro-01
       properties:
         qrCode:
@@ -11670,7 +11846,7 @@ components:
         callbackUrl:
           description: "URL para notificações da transação: http ou https, pública,\
             \ sem usuário e senha e sem IPv6 literal."
-          example: https://webhook.cool/
+          example: https://seu-sistema.example.com/webhooks/pix
           format: uri
           pattern: ^https?://
           type: string
@@ -11718,7 +11894,7 @@ components:
         receiverAccountNumber: "987654"
         clientReference: transfer_abc_123
         description: "Pagamento referente a fatura #1234"
-        callbackUrl: https://webhook.cool/
+        callbackUrl: https://seu-sistema.example.com/webhooks/pix
         virtualAccount: loja-centro-01
       properties:
         payerAccountNumber:
@@ -11744,7 +11920,7 @@ components:
         callbackUrl:
           description: "URL para notificações da transação: http ou https, pública,\
             \ sem usuário e senha e sem IPv6 literal."
-          example: https://webhook.cool/
+          example: https://seu-sistema.example.com/webhooks/pix
           format: uri
           pattern: ^https?://
           type: string
@@ -11985,6 +12161,8 @@ components:
       - TRANSACTION_SUSPECTED_FRAUD
       - TRANSACTION_SUSPECTED_FRAUD_REVERSAL
       - INFRACTION_CHANGED
+      - WITHDRAW_BATCH_ITEM_REFUSED
+      - WITHDRAW_BATCH_FINISHED
       type: string
     Webhook:
       example:
@@ -15067,6 +15245,142 @@ components:
       - status
       - type
       - updatedAt
+    WithdrawBatchItemRefusedEvent:
+      description: O item do lote como está no momento do envio.
+      properties:
+        id:
+          description: Identificador do item na PayZu.
+          type: string
+        batchId:
+          description: Identificador do lote. É o `id` do aviso `WITHDRAW_BATCH_FINISHED`.
+          type: string
+        position:
+          description: Posição do item no lote.
+          type: integer
+        clientReference:
+          description: Referência do item.
+          type: string
+        amount:
+          description: "Valor do item, em reais."
+          type: number
+        pixKey:
+          description: Chave Pix de destino.
+          type: string
+        pixType:
+          description: "Tipo da chave: `cpf`, `cnpj`, `email`, `phone` ou `evp` (chave\
+            \ aleatória)."
+          enum:
+          - cpf
+          - cnpj
+          - email
+          - phone
+          - evp
+          type: string
+        description:
+          description: Descrição informada no item.
+          nullable: true
+          type: string
+        virtualAccount:
+          description: A subconta virtual informada no item.
+          nullable: true
+          type: string
+        status:
+          description: "`REFUSED`: o item foi recusado e não virou saque."
+          enum:
+          - REFUSED
+          type: string
+        refusal:
+          $ref: "#/components/schemas/WithdrawBatchItemRefusedEvent_refusal"
+        createdAt:
+          description: "Data da criação do item, em ISO 8601."
+          format: date-time
+          type: string
+        queuedAt:
+          description: Data da entrada na fila de processamento.
+          format: date-time
+          nullable: true
+          type: string
+        refusedAt:
+          description: Data da recusa.
+          format: date-time
+          type: string
+        updatedAt:
+          description: Data da última atualização do item.
+          format: date-time
+          type: string
+      required:
+      - amount
+      - batchId
+      - clientReference
+      - createdAt
+      - description
+      - id
+      - pixKey
+      - pixType
+      - position
+      - queuedAt
+      - refusal
+      - refusedAt
+      - status
+      - updatedAt
+      - virtualAccount
+    WithdrawBatchFinishedEvent:
+      description: O lote como está no momento do envio.
+      properties:
+        id:
+          description: Identificador do lote na PayZu.
+          type: string
+        clientReference:
+          description: Referência do lote.
+          type: string
+        amount:
+          description: "Valor total do lote, em reais."
+          type: number
+        status:
+          description: "`FINISHED`: todos os itens foram processados ou recusados."
+          enum:
+          - FINISHED
+          type: string
+        itemCount:
+          description: Quantidade de itens do lote.
+          type: integer
+        summary:
+          $ref: "#/components/schemas/WithdrawBatchFinishedEvent_summary"
+        createdAt:
+          description: "Data da criação do lote, em ISO 8601."
+          format: date-time
+          type: string
+        queuedAt:
+          description: Data da entrada na fila de processamento.
+          format: date-time
+          nullable: true
+          type: string
+        pendingAt:
+          description: Data do início do processamento.
+          format: date-time
+          nullable: true
+          type: string
+        finishedAt:
+          description: Data do fim do processamento.
+          format: date-time
+          nullable: true
+          type: string
+        updatedAt:
+          description: Data da última atualização do lote ou de um item dele.
+          format: date-time
+          type: string
+      required:
+      - amount
+      - clientReference
+      - createdAt
+      - finishedAt
+      - id
+      - itemCount
+      - pendingAt
+      - queuedAt
+      - status
+      - summary
+      - updatedAt
     get_user_200_response_ServiceFee:
       description: "Tarifas de entrada, saída e transferência interna da conta, em\
         \ reais."
@@ -15915,6 +16229,50 @@ components:
           items:
             $ref: "#/components/schemas/EnqueuedCallbackItem"
           type: array
+    WithdrawBatchItemRefusedEvent_refusal:
+      description: Motivo da recusa.
+      properties:
+        errorCode:
+          description: Código do erro. Consulte o catálogo de erros.
+          type: string
+        message:
+          description: Texto do erro.
+          type: string
+      required:
+      - errorCode
+      - message
+    WithdrawBatchFinishedEventSummaryProcessed:
+      description: Itens que viraram saque.
+      properties:
+        count:
+          description: Quantidade de itens.
+          type: integer
+        amount:
+          description: "Soma dos itens, em reais."
+          type: number
+      required:
+      - amount
+      - count
+    WithdrawBatchFinishedEventSummaryRefused:
+      description: Itens recusados.
+      properties:
+        count:
+          description: Quantidade de itens.
+          type: integer
+        amount:
+          description: "Soma dos itens, em reais."
+          type: number
+      required:
+      - amount
+      - count
+    WithdrawBatchFinishedEvent_summary:
+      description: Quantidade e valor dos itens por situação. Só vêm as situações
+        com algum item.
+      properties:
+        PROCESSED:
+          $ref: "#/components/schemas/WithdrawBatchFinishedEventSummaryProcessed"
+        REFUSED:
+          $ref: "#/components/schemas/WithdrawBatchFinishedEventSummaryRefused"
   securitySchemes:
     BearerAuth:
       scheme: bearer
