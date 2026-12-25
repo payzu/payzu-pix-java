@@ -3,7 +3,7 @@ apply plugin: 'eclipse'
 apply plugin: 'com.diffplug.spotless'
 
 group = 'br.com.payzu'
-version = '4.4.0'
+version = '4.4.1'
 
 buildscript {
     repositories {

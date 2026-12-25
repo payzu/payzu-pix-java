@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.4.1
+
+- Sem mudança nesta linguagem.
+
 ## 4.4.0
 
 ### Novo
